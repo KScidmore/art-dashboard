@@ -1,7 +1,9 @@
 
 function GalleryList() {
   return (
-    <div>GalleryList</div>
+    <div>
+      
+    </div>
   )
 }
 

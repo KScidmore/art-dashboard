@@ -14,47 +14,31 @@ function Header() {
 
   return (
     <header className="border-b bg-background">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <button
-          type="button"
-          onClick={() => navigate("/")}
-          className="font-semibold tracking-tight"
-        >
+      <div className="flex w-full items-center justify-between px-6 py-3">
+        <Button variant="ghost" onClick={() => navigate("/")} className="font-semibold tracking-tight">
           Art Dashboard
-        </button>
+        </Button>
 
         <nav className="flex items-center gap-2">
-          <Button
-            variant={onArtists ? "secondary" : "outline"}
-            size="sm"
-            disabled={onArtists}
-            onClick={() => navigate("/artists")}
-          >
+          <Button variant={onArtists ? "secondary" : "outline"} size="lg" disabled={onArtists} onClick={() => navigate("/artists")}>
             Artists
           </Button>
-          <Button
-            variant={onPaintings ? "secondary" : "outline"}
-            size="sm"
-            disabled={onPaintings}
-            onClick={() => navigate("/paintings")}
-          >
+
+          <Button variant={onPaintings ? "secondary" : "outline"} size="lg" disabled={onPaintings} onClick={() => navigate("/paintings")}>
             Paintings
           </Button>
-          <Button
-            variant={onGallery ? "secondary" : "outline"}
-            size="sm"
-            disabled={onGallery}
-            onClick={() => navigate("/")}
-          >
+
+          <Button variant={onGallery ? "secondary" : "outline"} size="lg" disabled={onGallery} onClick={() => navigate("/")}>
             Galleries
           </Button>
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" disabled>
+          <Button variant="outline" size="lg" disabled>
             Favorites
           </Button>
-          <Button variant="ghost" size="sm">
+
+          <Button variant="outline" size="lg">
             About
           </Button>
         </div>
