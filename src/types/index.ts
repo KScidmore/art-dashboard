@@ -13,11 +13,14 @@ export interface Gallery {
   galleryWebSite?: string | null;
   latitude?: number | string | null;
   longitude?: number | string | null;
+  flickrPlaceID?: string | null;
+  yahooWoeID?: number | string | null;
+  googlePlaceID?: string | null;
 }
 
 export interface Artist {
   artistId: number | string;
-  firstName: string;
+  firstName?: string | null;
   lastName: string;
   nationality?: string | null;
   gender?: string | null;
@@ -31,7 +34,16 @@ export interface DominantColor {
   name: string;
   hex?: string;
   web?: string;
-  color?: string;
+  color?: { red: number; green: number; blue: number } | string;
+}
+
+export interface Genre {
+  genreID?: number | string;
+  genreId?: number | string;
+  genreName: string;
+  eraID?: number | string | null;
+  description?: string | null;
+  wikiLink?: string | null;
 }
 
 export interface JsonAnnotations {
@@ -53,15 +65,20 @@ export interface Painting {
   wikiLink?: string | null;
   jsonAnnotations?: JsonAnnotations | string | null;
 
+  artistID?: number | string | null;
   artistId?: number | string | null;
   firstName?: string | null;
   lastName?: string | null;
   artistName?: string | null;
+  artists?: Artist | null;
 
+  galleryID?: number | string | null;
   galleryId?: number | string | null;
   galleryName?: string | null;
   galleryCity?: string | null;
+  galleries?: Gallery | null;
 
+  genres?: Genre[];
   genreId?: number | string | null;
   genreName?: string | null;
 }

@@ -53,6 +53,11 @@ export function App() {
     })();
   }, []);
 
+  console.log(galleries);
+  console.log(artists);
+  console.log(paintings);
+  console.log({ loading, error, galleries, artists, paintings });
+
 
 
   return (
@@ -60,12 +65,29 @@ export function App() {
       <div className="flex h-screen flex-col overflow-hidden bg-background text-foreground">
         <Header />
         <main className="min-h-0 flex-1 w-full px-6 py-4">
-          <Routes>
-            <Route path="/" element={<GalleryView />} />
-            <Route path="/artists" element={<ArtistView />} />
-            <Route path="/paintings" element={<PaintingsView />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          {loading ? (
+            <div className="flex h-full flex-col items-center justify-center gap-3 text-muted-foreground">
+              <div
+                className="h-10 w-10 animate-spin rounded-full border-4 border-primary/25 border-t-primary"
+                role="status"
+                aria-label="Loading gallery collection"
+              />
+              <p className="text-sm font-medium">Loading collection...</p>
+            </div>
+          ) : error ? (
+            <div className="flex h-full items-center justify-center">
+              <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+                {error}
+              </div>
+            </div>
+          ) : (
+            <Routes>
+              <Route path="/" element={<GalleryView />} />
+              <Route path="/artists" element={<ArtistView />} />
+              <Route path="/paintings" element={<PaintingsView />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          )}
         </main>
         <Footer />
       </div>
