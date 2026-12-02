@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { useState, useEffect } from "react";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
 import type { Artist, Gallery, Painting } from "./types";
@@ -82,8 +83,8 @@ export function App() {
             </div>
           ) : (
             <Routes>
-              <Route path="/" element={<GalleryView />} />
-              <Route path="/artists" element={<ArtistView />} />
+              <Route path="/" element={<GalleryView galleryData={galleries}/>} />
+              <Route path="/artists" element={<ArtistView artistData={artists}/>} />
               <Route path="/paintings" element={<PaintingsView />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
