@@ -4,30 +4,30 @@ export type ViewName = "gallery" | "artist" | "paintings";
 export type ActiveModal = "painting" | "favorites" | "about" | null;
 
 export interface Gallery {
-  galleryId: number | string;
+  galleryId: string;
   galleryName: string;
   galleryNativeName?: string | null;
-  galleryCity?: string | null;
-  galleryAddress?: string | null;
-  galleryCountry?: string | null;
-  galleryWebSite?: string | null;
-  latitude?: number | string | null;
-  longitude?: number | string | null;
+  galleryCity: string;
+  galleryAddress: string;
+  galleryCountry: string;
+  galleryWebSite: string;
+  latitude: number | string | null;
+  longitude: number | string | null;
   flickrPlaceID?: string | null;
   yahooWoeID?: number | string | null;
   googlePlaceID?: string | null;
 }
 
 export interface Artist {
-  artistId: number | string;
+  artistId: string;
   firstName?: string | null;
   lastName: string;
-  nationality?: string | null;
-  gender?: string | null;
-  yearOfBirth?: number | string | null;
-  yearOfDeath?: number | string | null;
-  details?: string | null;
-  artistLink?: string | null;
+  nationality: string | null;
+  gender: string | null;
+  yearOfBirth: number | string | null;
+  yearOfDeath: number | string | null;
+  details: string | null;
+  artistLink: string ;
 }
 
 export interface DominantColor {

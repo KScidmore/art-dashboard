@@ -3,10 +3,10 @@ import type { Gallery } from "@/types"
 interface GalleryListProps {
   galleryData: Gallery[]
   selectedGalleryId?: number | string | null
-  onSelectGallery?: (gallery: Gallery) => void
+  onGalleryClick: (galleryId : string) => void
 }
 
-function GalleryList({ galleryData, selectedGalleryId, onSelectGallery,}: GalleryListProps) {
+function GalleryList({ galleryData, selectedGalleryId, onGalleryClick,}: GalleryListProps) {
   
   return (
     <div className="flex h-full flex-col">
@@ -21,7 +21,7 @@ function GalleryList({ galleryData, selectedGalleryId, onSelectGallery,}: Galler
 
           return (
             <li key={gallery.galleryId}>
-              <button type="button" onClick={() => onSelectGallery?.(gallery)} className={`w-full rounded-md px-3 py-2 text-left transition-colors ${isSelected ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>
+              <button type="button" onClick={() => onGalleryClick(gallery.galleryId)} className={`w-full rounded-md px-3 py-2 text-left transition-colors ${isSelected ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>
                 <div className="text-sm font-medium">{gallery.galleryName}</div>
                 <div className={`text-xs ${isSelected ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
                   {gallery.galleryCity}, {gallery.galleryCountry}

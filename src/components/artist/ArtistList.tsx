@@ -2,10 +2,10 @@ import type { Artist } from "@/types"
 interface ArtistListProps {
   artistData: Artist[]
   selectedArtistId?: number | string | null
-  onSelectArtist?: (artist: Artist) => void
+  onArtistClick: (artistId : string) => void
 }
 
-function ArtistList({ artistData, selectedArtistId, onSelectArtist,}: ArtistListProps) {
+function ArtistList({ artistData, selectedArtistId, onArtistClick,}: ArtistListProps) {
   return (
     <div className="flex h-full flex-col">
       <div className="shrink-0 border-b pb-2">
@@ -19,7 +19,7 @@ function ArtistList({ artistData, selectedArtistId, onSelectArtist,}: ArtistList
 
           return (
             <li key={artist.artistId}>
-              <button type="button" onClick={() => onSelectArtist?.(artist)} className={`w-full rounded-md px-3 py-2 text-left transition-colors ${isSelected ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>
+              <button type="button" onClick={() => onArtistClick(artist.artistId)} className={`w-full rounded-md px-3 py-2 text-left transition-colors ${isSelected ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>
                 <div className="text-sm font-medium">{artist.firstName} {artist.lastName}</div>
                 <div className={`text-xs ${isSelected ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
                   {artist.nationality}

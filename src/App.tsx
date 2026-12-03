@@ -83,8 +83,8 @@ export function App() {
             </div>
           ) : (
             <Routes>
-              <Route path="/" element={<GalleryView galleryData={galleries}/>} />
-              <Route path="/artists" element={<ArtistView artistData={artists}/>} />
+              <Route path="/" element={<GalleryView galleryData={galleries} paintingData={paintings}/>} />
+              <Route path="/artists" element={<ArtistView artistData={artists} paintingData={paintings}/>} />
               <Route path="/paintings" element={<PaintingsView />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

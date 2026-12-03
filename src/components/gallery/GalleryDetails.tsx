@@ -1,9 +1,64 @@
+import GalleryMap from "@/components/gallery/GalleryMap"
+import type { Gallery } from "@/types"
+import { Button } from "@/components/ui/button";
+import { Heart } from "lucide-react"
 
-function GalleryDetails() {
+interface GalleryDetailsProps {
+  gallery: Gallery
+}
+
+function GalleryDetails({ gallery }: GalleryDetailsProps) {
+  const lat = Number(gallery.latitude) || 0
+  const lng = Number(gallery.longitude) || 0
+
   return (
-    <div className="flex h-full flex-col">
-      <div className="shrink-0 border-b pb-2">
-        <h2 className="text-sm font-semibold">Gallery Details</h2>
+    <div className="grid h-full min-h-0 grid-cols-1 gap-4 md:grid-cols-12">
+      <div className="flex min-h-0 flex-col overflow-y-auto md:col-span-7">
+        <div className="shrink-0 border-b pb-2">
+          <h2 className="text-sm font-semibold">Gallery Details</h2>
+        </div>
+
+        <div className="mt-3 space-y-3">
+          <div>
+            <h3 className="text-base font-semibold">{gallery.galleryName}</h3>
+            <p className="text-xs text-muted-foreground">{gallery.galleryNativeName}</p>
+          </div>
+
+          <dl className="space-y-2 border-t pt-3 text-sm">
+            <div>
+              <dt className="text-xs text-muted-foreground">Location</dt>
+              <dd>
+                {gallery.galleryAddress + ", " + gallery.galleryCity + ", " + gallery.galleryCountry}
+              </dd>
+            </div>
+
+            <div>
+              <dt className="text-xs text-muted-foreground">Website</dt>
+              <dd>
+                <a href={gallery.galleryWebSite} target="_blank" rel="noreferrer" className="break-all text-primary underline-offset-4 hover:underline">
+                  {gallery.galleryWebSite}
+                </a>
+              </dd>
+            </div>
+          </dl>
+          <div className="flex items-center gap-3 pt-1">
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="gap-2"
+            >
+              <Heart
+                className="h-2 w-2"
+              />
+              Add to Favorites
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="min-h-48 w-full overflow-hidden rounded-md border bg-muted md:col-span-5">
+        <GalleryMap lat={lat} lng={lng} label={gallery.galleryName}/>
       </div>
     </div>
   )
