@@ -1,60 +1,18 @@
-import { useState } from "react"
 import { ExternalLink, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
 import type { Artist } from "@/types"
+import ArtistPortrait from "./ArtistPortrait"
 
 interface ArtistDetailsProps {
   artist: Artist
-  isFavorite?: boolean
-  onToggleFavorite?: (artist: Artist) => void
-}
-
-function getArtistImageUrl(artistId: number | string, size = "w_255"): string {
-  return `https://res.cloudinary.com/funwebdev/image/upload/${size}/art/artists/${artistId}.jpg`
-}
-
-interface ArtistPortraitProps {
-  artist: Artist
-}
-
-function ArtistPortrait({ artist }: ArtistPortraitProps) {
-  const [isLoaded, setIsLoaded] = useState(false)
-  const [hasError, setHasError] = useState(false)
-  const imageUrl = getArtistImageUrl(artist.artistId, "w_255")
-
-  return (
-    <div className="relative aspect-4/3 w-full overflow-hidden rounded-md border bg-muted">
-      {!isLoaded && !hasError && (
-        <Skeleton className="absolute inset-0 h-full w-full rounded-none bg-muted-foreground/15" />
-      )}
-
-      {hasError ? (
-        <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-muted-foreground">
-          No portrait available
-        </div>
-      ) : (
-        <img
-          src={imageUrl}
-          alt={`${artist.firstName} ${artist.lastName}`}
-          onLoad={() => setIsLoaded(true)}
-          onError={() => {
-            setHasError(true)
-            setIsLoaded(true)
-          }}
-          className={`h-full w-full object-contain object-center transition-opacity duration-200 ${
-            isLoaded ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      )}
-    </div>
-  )
+  addToFavorites?: (item: Artist) => void
+  isFavorite: (item: Artist) => boolean
 }
 
 function ArtistDetails({
   artist,
-  isFavorite = false,
-  onToggleFavorite,
+  isFavorite,
+  addToFavorites,
 }: ArtistDetailsProps) {
   const lifespan = artist.yearOfDeath
     ? `${artist.yearOfBirth} – ${artist.yearOfDeath}`
@@ -108,17 +66,17 @@ function ArtistDetails({
           <div className="flex items-center gap-3 pt-1">
             <Button
               type="button"
-              variant={isFavorite ? "secondary" : "outline"}
+              variant={isFavorite(artist) ? "secondary" : "outline"}
               size="lg"
-              onClick={() => onToggleFavorite?.(artist)}
+              onClick={() => addToFavorites?.(artist)}
               className="gap-2"
             >
               <Heart
                 className={`h-4 w-4 transition-colors ${
-                  isFavorite ? "fill-current text-red-500" : ""
+                  isFavorite(artist) ? "fill-current text-red-500" : ""
                 }`}
               />
-              {isFavorite ? "Favorited" : "Add to Favorites"}
+              {isFavorite(artist) ? "Favorited" : "Add to Favorites"}
             </Button>
           </div>
         </div>

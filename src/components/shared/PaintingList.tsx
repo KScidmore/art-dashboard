@@ -4,19 +4,18 @@ import type { ActiveModal, Painting } from "@/types"
 interface PaintingListProps {
   paintingData: Painting[]
   changeModal: (modal: ActiveModal, painting?: Painting) => void
+  getPaintingImageUrl: (
+    imageFileName: string | number,
+    transformation: string,
+    isThumbnail: boolean
+  ) => string
 }
 
-function getPaintingImageUrl(
-  imageFileName: string | number,
-  size = "h_320",
-  square = false
-): string {
-  const paddedFile = `${String(imageFileName).padStart(6, "0")}.jpg`
-  const folder = square ? "art/paintings/square" : "art/paintings"
-  return `https://res.cloudinary.com/funwebdev/image/upload/${size}/${folder}/${paddedFile}`
-}
-
-function PaintingList({ paintingData, changeModal }: PaintingListProps) {
+function PaintingList({
+  paintingData,
+  changeModal,
+  getPaintingImageUrl,
+}: PaintingListProps) {
   return (
     <div className="flex h-full flex-col">
       <div className="shrink-0 border-b pb-2">
@@ -28,7 +27,7 @@ function PaintingList({ paintingData, changeModal }: PaintingListProps) {
           <PaintingCard
             key={painting.paintingId}
             painting={painting}
-            imageUrl={getPaintingImageUrl(
+            imageUrl={getPaintingImageUrl?.(
               painting.imageFileName,
               "h_320",
               false

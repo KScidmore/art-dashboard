@@ -18,9 +18,18 @@ export type PaintingSortKey = "title" | "artist" | "year"
 interface PaintingsViewProps {
   paintingData: Painting[]
   changeModal: (modal: ActiveModal, painting?: Painting) => void
+  getPaintingImageUrl: (
+    imageFileName: string | number,
+    transformation: string,
+    isThumbnail: boolean
+  ) => string
 }
 
-function PaintingsView({ paintingData, changeModal }: PaintingsViewProps) {
+function PaintingsView({
+  paintingData,
+  changeModal,
+  getPaintingImageUrl,
+}: PaintingsViewProps) {
   const [sortBy, setSortBy] = useState<PaintingSortKey>("title")
 
   return (
@@ -61,7 +70,11 @@ function PaintingsView({ paintingData, changeModal }: PaintingsViewProps) {
           </div>
         </div>
         <div className="min-h-0 overflow-y-auto">
-          <PaintingList paintingData={paintingData} changeModal={changeModal} />
+          <PaintingList
+            paintingData={paintingData}
+            changeModal={changeModal}
+            getPaintingImageUrl={getPaintingImageUrl}
+          />
         </div>
       </div>
     </div>

@@ -13,14 +13,23 @@ import type { Painting, DominantColor } from "@/types"
 interface PaintingDetailsProps {
   open: boolean
   painting: Painting | null
+  imageUrl: string | null
   onOpenChange: (open: boolean) => void
+  addToFavorites: (item: Painting) => void
+  isFavorite: (item: Painting) => boolean
 }
 
 function PaintingDetails({
   open,
   painting,
+  imageUrl,
   onOpenChange,
+  addToFavorites,
+  isFavorite,
 }: PaintingDetailsProps) {
+  if (!painting) {
+    return null
+  }
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[90vh] flex-col sm:max-w-4xl">
@@ -34,8 +43,12 @@ function PaintingDetails({
 
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 overflow-y-auto py-2 md:grid-cols-12">
           <div className="flex items-center justify-center rounded-md border bg-muted p-3 md:col-span-5">
-            <div className="flex aspect-3/4 w-full max-w-64 items-center justify-center rounded border bg-background text-xs text-muted-foreground">
-              Painting Image
+            <div className="flex aspect-3/4 w-full items-center justify-center rounded border bg-background text-xs text-muted-foreground">
+              <img
+                src={imageUrl ?? ""}
+                alt={painting?.title}
+                className="h-full w-full object-cover"
+              />
             </div>
           </div>
 
@@ -128,9 +141,19 @@ function PaintingDetails({
         </div>
 
         <DialogFooter className="flex-row items-center justify-between gap-2 border-t pt-3 sm:justify-between">
-          <Button type="button" variant="outline" className="gap-2">
-            <Heart className="h-4 w-4" />
-            <span>Add to Favorites</span>
+          <Button
+            type="button"
+            variant={isFavorite(painting) ? "secondary" : "outline"}
+            size="lg"
+            onClick={() => addToFavorites(painting)}
+            className="gap-2"
+          >
+            <Heart
+              className={`h-4 w-4 transition-colors ${
+                isFavorite(painting) ? "fill-current text-red-500" : ""
+              }`}
+            />
+            {isFavorite(painting) ? "Favorited" : "Add to Favorites"}
           </Button>
           <Button type="button" onClick={() => onOpenChange(false)}>
             Close

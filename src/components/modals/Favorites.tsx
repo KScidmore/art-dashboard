@@ -8,13 +8,41 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
+import type {
+  Artist,
+  FavoritesList,
+  Gallery,
+  Painting,
+  ActiveModal,
+} from "@/types"
 
 interface FavoritesProps {
   open: boolean
+  favorites: FavoritesList
   onOpenChange: (open: boolean) => void
+  clearFavorites: () => void
+  removeFromFavorites?: (item: Gallery | Artist | Painting) => void
+  changeModal?: (modal: ActiveModal, item: Painting, imageUrl?: string) => void
+  getPaintingImageUrl: (
+    imageFileName: string | number,
+    transformation: string,
+    isThumbnail: boolean
+  ) => string
+  onArtistClick: (artistId: string) => void
+  onGalleryClick: (galleryId: string) => void
 }
 
-function Favorites({ open, onOpenChange }: FavoritesProps) {
+function Favorites({
+  open,
+  onOpenChange,
+  clearFavorites,
+  favorites,
+  removeFromFavorites,
+  changeModal,
+  getPaintingImageUrl,
+  onArtistClick,
+  onGalleryClick,
+}: FavoritesProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[85vh] flex-col sm:max-w-2xl">
@@ -35,26 +63,37 @@ function Favorites({ open, onOpenChange }: FavoritesProps) {
               <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Galleries
               </h3>
-              <span className="text-xs text-muted-foreground">2</span>
+              <span className="text-xs text-muted-foreground">
+                {favorites.galleries.length}
+              </span>
             </div>
 
             <ul className="space-y-1.5 text-sm">
-              <li className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted">
-                <button
-                  type="button"
-                  className="min-w-0 flex-1 truncate text-left font-medium"
-                >
-                  Louvre Museum
-                </button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="h-6 w-6 shrink-0"
-                >
-                  <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
-                </Button>
-              </li>
+              {favorites.galleries.map((gallery) => {
+                return (
+                  <li className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted">
+                    <button
+                      type="button"
+                      className="min-w-0 flex-1 truncate text-left font-medium"
+                      onClick={() => {
+                        onGalleryClick(gallery.galleryId)
+                        onOpenChange(false)
+                      }}
+                    >
+                      {gallery.galleryName}
+                    </button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-6 w-6 shrink-0"
+                      onClick={() => removeFromFavorites?.(gallery)}
+                    >
+                      <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
+                    </Button>
+                  </li>
+                )
+              })}
             </ul>
           </section>
 
@@ -63,26 +102,37 @@ function Favorites({ open, onOpenChange }: FavoritesProps) {
               <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Artists
               </h3>
-              <span className="text-xs text-muted-foreground">1</span>
+              <span className="text-xs text-muted-foreground">
+                {favorites.artists.length}
+              </span>
             </div>
 
             <ul className="space-y-1.5 text-sm">
-              <li className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted">
-                <button
-                  type="button"
-                  className="min-w-0 flex-1 truncate text-left font-medium"
-                >
-                  Vincent van Gogh
-                </button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="h-6 w-6 shrink-0"
-                >
-                  <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
-                </Button>
-              </li>
+              {favorites.artists.map((artist) => {
+                return (
+                  <li className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted">
+                    <button
+                      type="button"
+                      className="min-w-0 flex-1 truncate text-left font-medium"
+                      onClick={() => {
+                        onArtistClick(artist.artistId)
+                        onOpenChange(false)
+                      }}
+                    >
+                      {artist.firstName} {artist.lastName}
+                    </button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-6 w-6 shrink-0"
+                      onClick={() => removeFromFavorites?.(artist)}
+                    >
+                      <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
+                    </Button>
+                  </li>
+                )
+              })}
             </ul>
           </section>
 
@@ -91,40 +141,58 @@ function Favorites({ open, onOpenChange }: FavoritesProps) {
               <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Paintings
               </h3>
-              <span className="text-xs text-muted-foreground">1</span>
+              <span className="text-xs text-muted-foreground">
+                {favorites.paintings.length}
+              </span>
             </div>
 
             <ul className="space-y-1.5 text-sm">
-              <li className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted">
-                <button
-                  type="button"
-                  className="min-w-0 flex-1 truncate text-left font-medium"
-                >
-                  The Starry Night
-                </button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="h-6 w-6 shrink-0"
-                >
-                  <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
-                </Button>
-              </li>
+              {favorites.paintings.map((painting) => {
+                return (
+                  <li className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted">
+                    <button
+                      type="button"
+                      className="min-w-0 flex-1 truncate text-left font-medium"
+                      onClick={() =>
+                        changeModal?.(
+                          "painting",
+                          painting,
+                          getPaintingImageUrl(
+                            painting.imageFileName,
+                            "h_320",
+                            false
+                          )
+                        )
+                      }
+                    >
+                      {painting.title}
+                    </button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-6 w-6 shrink-0"
+                      onClick={() => removeFromFavorites?.(painting)}
+                    >
+                      <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
+                    </Button>
+                  </li>
+                )
+              })}
             </ul>
           </section>
         </div>
 
         <DialogFooter className="flex-row items-center justify-between gap-2 border-t pt-3 sm:justify-between">
-          <Button type="button" variant="destructive" size="sm">
-            Empty Favorites
-          </Button>
           <Button
             type="button"
-            variant="outline"
+            variant="destructive"
             size="sm"
-            onClick={() => onOpenChange(false)}
+            onClick={clearFavorites}
           >
+            Empty Favorites
+          </Button>
+          <Button type="button" onClick={() => onOpenChange(false)}>
             Close
           </Button>
         </DialogFooter>

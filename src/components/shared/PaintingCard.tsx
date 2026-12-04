@@ -5,7 +5,11 @@ import type { Painting, ActiveModal } from "@/types"
 interface PaintingCardProps {
   painting: Painting
   imageUrl: string
-  changeModal: (modal: ActiveModal, painting: Painting) => void
+  changeModal: (
+    modal: ActiveModal,
+    painting: Painting,
+    imageUrl: string
+  ) => void
 }
 
 function PaintingCard({ painting, imageUrl, changeModal }: PaintingCardProps) {
@@ -14,7 +18,7 @@ function PaintingCard({ painting, imageUrl, changeModal }: PaintingCardProps) {
   return (
     <button
       type="button"
-      onClick={() => changeModal("painting", painting)}
+      onClick={() => changeModal("painting", painting, imageUrl)}
       className="flex min-w-0 flex-col overflow-hidden rounded-md border text-left transition-colors hover:bg-muted"
     >
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-muted">

@@ -5,9 +5,15 @@ import { Heart } from "lucide-react"
 
 interface GalleryDetailsProps {
   gallery: Gallery
+  addtoFavorites: (item: Gallery) => void
+  isFavorite: (item: Gallery) => boolean
 }
 
-function GalleryDetails({ gallery }: GalleryDetailsProps) {
+function GalleryDetails({
+  gallery,
+  addtoFavorites,
+  isFavorite,
+}: GalleryDetailsProps) {
   const lat = Number(gallery.latitude) || 0
   const lng = Number(gallery.longitude) || 0
 
@@ -53,9 +59,19 @@ function GalleryDetails({ gallery }: GalleryDetailsProps) {
             </div>
           </dl>
           <div className="flex items-center gap-3 pt-1">
-            <Button type="button" variant="outline" size="lg" className="gap-2">
-              <Heart className="h-2 w-2" />
-              Add to Favorites
+            <Button
+              type="button"
+              variant={isFavorite(gallery) ? "secondary" : "outline"}
+              size="lg"
+              onClick={() => addtoFavorites?.(gallery)}
+              className="gap-2"
+            >
+              <Heart
+                className={`h-4 w-4 transition-colors ${
+                  isFavorite(gallery) ? "fill-current text-red-500" : ""
+                }`}
+              />
+              {isFavorite(gallery) ? "Favorited" : "Add to Favorites"}
             </Button>
           </div>
         </div>

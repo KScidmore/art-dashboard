@@ -10,6 +10,13 @@ interface GalleryViewProps {
   paintingData: Painting[]
   onGalleryClick: (galleryId: string) => void
   changeModal: (modal: ActiveModal, painting?: Painting) => void
+  addtoFavorites: (item: Gallery) => void
+  isFavorite: (item: Gallery) => boolean
+  getPaintingImageUrl: (
+    imageFileName: string | number,
+    transformation: string,
+    isThumbnail: boolean
+  ) => string
 }
 
 function GalleryView({
@@ -18,6 +25,9 @@ function GalleryView({
   onGalleryClick,
   paintingData,
   changeModal,
+  addtoFavorites,
+  isFavorite,
+  getPaintingImageUrl,
 }: GalleryViewProps) {
   return (
     <div className="grid h-full min-h-0 w-full grid-cols-1 gap-6 lg:grid-cols-12">
@@ -34,7 +44,11 @@ function GalleryView({
       <div className="flex h-full min-h-0 flex-col gap-6 lg:col-span-9">
         <Card className="flex shrink-0 flex-col overflow-hidden">
           <CardContent className="p-4">
-            <GalleryDetails gallery={currentGallery} />
+            <GalleryDetails
+              gallery={currentGallery}
+              addtoFavorites={addtoFavorites}
+              isFavorite={isFavorite}
+            />
           </CardContent>
         </Card>
 
@@ -43,6 +57,7 @@ function GalleryView({
             <PaintingList
               paintingData={paintingData}
               changeModal={changeModal}
+              getPaintingImageUrl={getPaintingImageUrl}
             />
           </CardContent>
         </Card>

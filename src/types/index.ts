@@ -86,7 +86,7 @@ export interface Genre {
   genreName: string
 }
 
-export interface FavoritesCollection {
+export interface FavoritesList {
   galleries: Gallery[]
   artists: Artist[]
   paintings: Painting[]
@@ -105,7 +105,5 @@ export interface PaintingFilterCriteria {
   yearGreater?: string
 }
 
-export type GallerySortField = "artist" | "title" | "year"
-export type ArtistSortField = "title" | "year"
 export type PaintingsViewSortField = "artist" | "title" | "gallery" | "year"
 export type SortDirection = "asc" | "desc"

@@ -2,13 +2,20 @@ import ArtistList from "@/components/artist/ArtistList"
 import ArtistDetails from "@/components/artist/ArtistDetails"
 import PaintingList from "@/components/shared/PaintingList"
 import { Card, CardContent } from "@/components/ui/card"
-import type { Artist, Painting, ActiveModal } from "@/types"
+import type { Artist, Painting, ActiveModal, FavoritesList } from "@/types"
 interface ArtistViewProps {
   artistData: Artist[]
   currentArtist: Artist
   onArtistClick: (artistId: string) => void
   paintingData: Painting[]
   changeModal: (modal: ActiveModal, painting?: Painting) => void
+  addtoFavorites: (item: Artist) => void
+  isFavorite: (item: Artist) => boolean
+  getPaintingImageUrl: (
+    imageFileName: string | number,
+    transformation: string,
+    isThumbnail: boolean
+  ) => string
 }
 function ArtistView({
   artistData,
@@ -16,6 +23,9 @@ function ArtistView({
   onArtistClick,
   paintingData,
   changeModal,
+  addtoFavorites,
+  isFavorite,
+  getPaintingImageUrl,
 }: ArtistViewProps) {
   return (
     <div className="grid h-full min-h-0 w-full grid-cols-1 gap-6 lg:grid-cols-12">
@@ -31,7 +41,11 @@ function ArtistView({
       <div className="flex h-full min-h-0 flex-col gap-6 lg:col-span-9">
         <Card className="flex shrink-0 flex-col overflow-hidden">
           <CardContent className="p-4">
-            <ArtistDetails artist={currentArtist} />
+            <ArtistDetails
+              artist={currentArtist}
+              addToFavorites={addtoFavorites}
+              isFavorite={isFavorite}
+            />
           </CardContent>
         </Card>
 
@@ -40,6 +54,7 @@ function ArtistView({
             <PaintingList
               paintingData={paintingData}
               changeModal={changeModal}
+              getPaintingImageUrl={getPaintingImageUrl}
             />
           </CardContent>
         </Card>
