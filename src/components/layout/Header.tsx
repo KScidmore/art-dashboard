@@ -1,10 +1,16 @@
 import { useLocation, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
+import type { ActiveModal } from "@/types";
 
 /**
  * Navigation bar for switching between the three main dashboard views.
  */
-function Header() {
+
+interface HeaderProps {
+  changeModal: (modal: ActiveModal) => void;
+}
+
+function Header({changeModal} : HeaderProps) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -34,11 +40,11 @@ function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="lg" disabled>
+          <Button variant="outline" size="lg" onClick={() => changeModal("favorites")}>
             Favorites
           </Button>
 
-          <Button variant="outline" size="lg">
+          <Button variant="outline" size="lg" onClick={() => changeModal("about")}>
             About
           </Button>
         </div>

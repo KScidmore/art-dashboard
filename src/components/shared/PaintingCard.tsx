@@ -1,17 +1,18 @@
 import { useState } from "react"
 import { Skeleton } from "@/components/ui/skeleton"
-import type { Painting } from "@/types"
+import type { Painting, ActiveModal } from "@/types"
 
 interface PaintingCardProps {
   painting: Painting
   imageUrl: string
+  changeModal: (modal: ActiveModal, painting: Painting) => void
 }
 
-function PaintingCard({ painting, imageUrl }: PaintingCardProps) {
+function PaintingCard({ painting, imageUrl, changeModal }: PaintingCardProps) {
   const [isLoaded, setIsLoaded] = useState(false)
 
   return (
-    <button type="button" className="flex min-w-0 flex-col overflow-hidden rounded-md border text-left transition-colors hover:bg-muted">
+    <button type="button" onClick={() => changeModal("painting", painting)} className="flex min-w-0 flex-col overflow-hidden rounded-md border text-left transition-colors hover:bg-muted">
         <div className="relative aspect-[3/4] w-full overflow-hidden bg-muted">
         {!isLoaded && (<Skeleton className="absolute inset-0 h-full w-full rounded-none bg-muted-foreground/15" />)}
         <img

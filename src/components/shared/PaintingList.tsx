@@ -1,8 +1,9 @@
 import PaintingCard from "@/components/shared/PaintingCard"
-import type { Painting } from "@/types"
+import type { ActiveModal, Painting } from "@/types"
 
 interface PaintingListProps {
   paintingData: Painting[]
+  changeModal: (modal: ActiveModal, painting?: Painting) => void
 }
 
 function getPaintingImageUrl( imageFileName: string | number, size = "h_320", square = false): string {
@@ -11,7 +12,7 @@ function getPaintingImageUrl( imageFileName: string | number, size = "h_320", sq
   return `https://res.cloudinary.com/funwebdev/image/upload/${size}/${folder}/${paddedFile}`
 }
 
-function PaintingList({ paintingData }: PaintingListProps) {
+function PaintingList({ paintingData, changeModal }: PaintingListProps) {
   return (
     <div className="flex h-full flex-col">
       <div className="shrink-0 border-b pb-2">
@@ -24,6 +25,7 @@ function PaintingList({ paintingData }: PaintingListProps) {
             key={painting.paintingId}
             painting={painting}
             imageUrl={getPaintingImageUrl(painting.imageFileName, "h_320", false)}
+            changeModal={changeModal}
           />
         ))}
       </div>

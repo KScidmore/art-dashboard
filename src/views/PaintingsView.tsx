@@ -5,16 +5,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/
 import PaintingsFilters from "@/components/paintings/PaintingFilters"
 import PaintingList from "@/components/shared/PaintingList"
 
-import type { Painting } from "@/types"
+import type { Painting, ActiveModal } from "@/types"
 
 export type PaintingSortKey = "title" | "artist" | "year"
 
 interface PaintingsViewProps {
   paintingData: Painting[]
-  onSelectPainting?: (painting: Painting) => void
+  changeModal: (modal: ActiveModal, painting?: Painting) => void
+
 }
 
-function PaintingsView({ paintingData, onSelectPainting}: PaintingsViewProps) {
+function PaintingsView({ paintingData, changeModal}: PaintingsViewProps) {
   const [sortBy, setSortBy] = useState<PaintingSortKey>("title")
 
   return (
@@ -32,10 +33,7 @@ function PaintingsView({ paintingData, onSelectPainting}: PaintingsViewProps) {
             <Label htmlFor="sort-paintings" className="text-xs text-muted-foreground">
               Sort by
             </Label>
-            <Select
-              value={sortBy}
-              onValueChange={(value) => setSortBy(value as PaintingSortKey)}
-            >
+            <Select value={sortBy} onValueChange={(value) => setSortBy(value as PaintingSortKey)}>
               <SelectTrigger id="sort-paintings" className="h-8 w-36 text-xs">
                 <SelectValue />
               </SelectTrigger>
@@ -48,7 +46,7 @@ function PaintingsView({ paintingData, onSelectPainting}: PaintingsViewProps) {
           </div>
         </div>
         <div className="min-h-0 overflow-y-auto">
-          <PaintingList paintingData={paintingData} />
+          <PaintingList paintingData={paintingData} changeModal={changeModal} />
         </div>
       </div>
     </div>

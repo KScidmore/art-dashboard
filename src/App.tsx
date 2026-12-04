@@ -1,12 +1,16 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useState, useEffect } from "react";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
-import type { Artist, Gallery, Painting } from "./types";
+import type { Artist, Gallery, Painting, ActiveModal } from "./types";
 import Header from "./components/layout/Header";
 import GalleryView from "./views/GalleryView";
 import ArtistView from "./views/ArtistView";
 import PaintingsView from "./views/PaintingsView";
 import Footer from "./components/layout/Footer";
+import About from "./components/modals/About";
+import Favorites from "./components/modals/Favorites";
+import PaintingDetails from "./components/modals/PaintingDetails";
+
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 
@@ -54,6 +58,26 @@ export function App() {
     })();
   }, []);
 
+  // Modal States and functions
+
+  const [openModal, setOpenModal] = useState<ActiveModal>(null);
+  const [selectedPainting, setSelectedPainting] = useState<Painting | null>(null);
+
+  function changeModal (modal: ActiveModal, painting: Painting | null = null){
+
+    setOpenModal(modal);
+    setSelectedPainting(painting);
+
+  }
+
+  function onOpenChange (open: boolean) {
+
+    if (!open){
+      setOpenModal(null);
+    }
+
+  }
+
   //Gallery View State and Functions
   const [currentGalleryId, setCurrentGalleryId] = useState<string>("");
 
@@ -81,10 +105,14 @@ export function App() {
 
   const artistPaintingData = paintings.filter((e) => e.artistID == currentArtistData.artistId);
 
+  console.log(paintings);
   return (
     <HashRouter>
+      <About open={openModal === "about"} onOpenChange={onOpenChange} />
+      <Favorites open={openModal === "favorites"} onOpenChange={onOpenChange}/>
+      <PaintingDetails open={openModal === "painting"} onOpenChange={onOpenChange} painting={selectedPainting} />
       <div className="flex h-screen flex-col overflow-hidden bg-background text-foreground">
-        <Header />
+        <Header changeModal={changeModal}/>
         <main className="min-h-0 flex-1 w-full px-6 py-4">
           {loading ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 text-muted-foreground">
@@ -103,9 +131,9 @@ export function App() {
             </div>
           ) : (
             <Routes>
-              <Route path="/" element={<GalleryView galleryData={galleries} currentGallery={currentGalleryData} onGalleryClick={onGalleryClick} paintingData={galleryPaintingData}/>} />
-              <Route path="/artists" element={<ArtistView artistData={artists} currentArtist={currentArtistData} onArtistClick={onArtistClick} paintingData={artistPaintingData}/>} />
-              <Route path="/paintings" element={<PaintingsView paintingData={paintings}/>} />
+              <Route path="/" element={<GalleryView galleryData={galleries} currentGallery={currentGalleryData} changeModal={changeModal} onGalleryClick={onGalleryClick} paintingData={galleryPaintingData}/>} />
+              <Route path="/artists" element={<ArtistView artistData={artists} currentArtist={currentArtistData} changeModal={changeModal} onArtistClick={onArtistClick} paintingData={artistPaintingData}/>} />
+              <Route path="/paintings" element={<PaintingsView paintingData={paintings} changeModal={changeModal}/>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           )}

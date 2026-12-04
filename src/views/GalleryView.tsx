@@ -2,16 +2,17 @@ import GalleryList from "@/components/gallery/GalleryList"
 import GalleryDetails from "@/components/gallery/GalleryDetails"
 import PaintingList from "@/components/shared/PaintingList"
 import { Card, CardContent } from "@/components/ui/card"
-import type {Gallery, Painting} from "@/types"
+import type {Gallery, Painting, ActiveModal} from "@/types"
 
 interface GalleryViewProps {
   galleryData: Gallery[]
   currentGallery: Gallery
   paintingData: Painting[]
   onGalleryClick: (galleryId: string) => void
+  changeModal: (modal: ActiveModal, painting?: Painting) => void
 }
 
-function GalleryView({galleryData, currentGallery, onGalleryClick, paintingData}: GalleryViewProps) {
+function GalleryView({galleryData, currentGallery, onGalleryClick, paintingData, changeModal}: GalleryViewProps) {
   
  
   return (
@@ -31,7 +32,7 @@ function GalleryView({galleryData, currentGallery, onGalleryClick, paintingData}
 
         <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <CardContent className="flex h-full min-h-0 flex-1 flex-col p-4">
-            <PaintingList paintingData={paintingData} />
+            <PaintingList paintingData={paintingData} changeModal={changeModal} />
           </CardContent>
         </Card>
       </div>

@@ -48,7 +48,6 @@ export interface Genre {
 
 export interface JsonAnnotations {
   dominantColors?: DominantColor[];
-  [key: string]: unknown;
 }
 
 export interface Painting {
@@ -63,7 +62,7 @@ export interface Painting {
   description?: string | null;
   museumLink?: string | null;
   wikiLink?: string | null;
-  jsonAnnotations?: JsonAnnotations | string | null;
+  jsonAnnotations?: JsonAnnotations | null;
 
   artistID?: number | string | null;
   artistId?: number | string | null;

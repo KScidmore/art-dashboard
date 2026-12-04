@@ -2,14 +2,15 @@ import ArtistList from "@/components/artist/ArtistList"
 import ArtistDetails from "@/components/artist/ArtistDetails"
 import PaintingList from "@/components/shared/PaintingList"
 import { Card, CardContent } from "@/components/ui/card"
-import type {Artist, Painting} from "@/types"
+import type {Artist, Painting, ActiveModal} from "@/types"
 interface ArtistViewProps {
   artistData : Artist[]
   currentArtist: Artist
   onArtistClick: (artistId : string) => void
   paintingData: Painting[];
+  changeModal: (modal: ActiveModal, painting?: Painting) => void
 }
-function ArtistView({artistData, currentArtist, onArtistClick, paintingData}: ArtistViewProps) {
+function ArtistView({artistData, currentArtist, onArtistClick, paintingData, changeModal}: ArtistViewProps) {
 
   return (
     <div className="grid h-full min-h-0 w-full grid-cols-1 gap-6 lg:grid-cols-12">
@@ -27,7 +28,7 @@ function ArtistView({artistData, currentArtist, onArtistClick, paintingData}: Ar
 
         <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <CardContent className="flex h-full min-h-0 flex-1 flex-col p-4">
-            <PaintingList paintingData={paintingData} />
+            <PaintingList paintingData={paintingData} changeModal={changeModal}/>
           </CardContent>
         </Card>
       </div>
