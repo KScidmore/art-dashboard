@@ -1,11 +1,11 @@
 import type { Artist } from "@/types"
 interface ArtistListProps {
   artistData: Artist[]
-  selectedArtistId?: number | string | null
+  currentArtistId: string
   onArtistClick: (artistId : string) => void
 }
 
-function ArtistList({ artistData, selectedArtistId, onArtistClick,}: ArtistListProps) {
+function ArtistList({ artistData, currentArtistId, onArtistClick,}: ArtistListProps) {
   return (
     <div className="flex h-full flex-col">
       <div className="shrink-0 border-b pb-2">
@@ -15,7 +15,7 @@ function ArtistList({ artistData, selectedArtistId, onArtistClick,}: ArtistListP
       <ul className="mt-3 min-h-0 flex-1 space-y-1 overflow-y-auto">
         {artistData.map((artist) => {
           
-          const isSelected = artist.artistId === selectedArtistId
+          const isSelected = artist.artistId === currentArtistId
 
           return (
             <li key={artist.artistId}>

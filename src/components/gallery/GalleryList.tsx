@@ -2,11 +2,11 @@ import type { Gallery } from "@/types"
 
 interface GalleryListProps {
   galleryData: Gallery[]
-  selectedGalleryId?: number | string | null
+  currentGalleryId: string
   onGalleryClick: (galleryId : string) => void
 }
 
-function GalleryList({ galleryData, selectedGalleryId, onGalleryClick,}: GalleryListProps) {
+function GalleryList({ galleryData, currentGalleryId, onGalleryClick,}: GalleryListProps) {
   
   return (
     <div className="flex h-full flex-col">
@@ -17,7 +17,7 @@ function GalleryList({ galleryData, selectedGalleryId, onGalleryClick,}: Gallery
       <ul className="mt-3 min-h-0 flex-1 space-y-1 overflow-y-auto">
         {galleryData.map((gallery) => {
           
-          const isSelected = gallery.galleryId === selectedGalleryId
+          const isSelected = gallery.galleryId === currentGalleryId
 
           return (
             <li key={gallery.galleryId}>

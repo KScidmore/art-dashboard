@@ -5,11 +5,7 @@ interface PaintingListProps {
   paintingData: Painting[]
 }
 
-function getPaintingImageUrl(
-  imageFileName: string | number,
-  size = "h_320",
-  square = false
-): string {
+function getPaintingImageUrl( imageFileName: string | number, size = "h_320", square = false): string {
   const paddedFile = `${String(imageFileName).padStart(6, "0")}.jpg`
   const folder = square ? "art/paintings/square" : "art/paintings"
   return `https://res.cloudinary.com/funwebdev/image/upload/${size}/${folder}/${paddedFile}`

@@ -54,12 +54,32 @@ export function App() {
     })();
   }, []);
 
-  console.log(galleries);
-  console.log(artists);
-  console.log(paintings);
-  console.log({ loading, error, galleries, artists, paintings });
+  //Gallery View State and Functions
+  const [currentGalleryId, setCurrentGalleryId] = useState<string>("");
+
+  function onGalleryClick (galleryId: string){
+
+    setCurrentGalleryId(galleryId);
+
+  }
+
+  const currentGalleryData = galleries.find((e) => e.galleryId == currentGalleryId) ?? galleries[0];
+
+  const galleryPaintingData = paintings.filter((e) => e.galleryID == currentGalleryData.galleryId);
 
 
+  //Artist View State and Functions
+  const [currentArtistId, setCurrentArtistId] = useState<string>("");
+
+  function onArtistClick (artistId: string){
+
+    setCurrentArtistId(artistId);
+
+  }
+
+  const currentArtistData = artists.find((e) => e.artistId == currentArtistId) ?? artists[0];
+
+  const artistPaintingData = paintings.filter((e) => e.artistID == currentArtistData.artistId);
 
   return (
     <HashRouter>
@@ -83,9 +103,9 @@ export function App() {
             </div>
           ) : (
             <Routes>
-              <Route path="/" element={<GalleryView galleryData={galleries} paintingData={paintings}/>} />
-              <Route path="/artists" element={<ArtistView artistData={artists} paintingData={paintings}/>} />
-              <Route path="/paintings" element={<PaintingsView />} />
+              <Route path="/" element={<GalleryView galleryData={galleries} currentGallery={currentGalleryData} onGalleryClick={onGalleryClick} paintingData={galleryPaintingData}/>} />
+              <Route path="/artists" element={<ArtistView artistData={artists} currentArtist={currentArtistData} onArtistClick={onArtistClick} paintingData={artistPaintingData}/>} />
+              <Route path="/paintings" element={<PaintingsView paintingData={paintings}/>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           )}
