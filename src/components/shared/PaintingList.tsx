@@ -6,7 +6,11 @@ interface PaintingListProps {
   changeModal: (modal: ActiveModal, painting?: Painting) => void
 }
 
-function getPaintingImageUrl( imageFileName: string | number, size = "h_320", square = false): string {
+function getPaintingImageUrl(
+  imageFileName: string | number,
+  size = "h_320",
+  square = false
+): string {
   const paddedFile = `${String(imageFileName).padStart(6, "0")}.jpg`
   const folder = square ? "art/paintings/square" : "art/paintings"
   return `https://res.cloudinary.com/funwebdev/image/upload/${size}/${folder}/${paddedFile}`
@@ -24,7 +28,11 @@ function PaintingList({ paintingData, changeModal }: PaintingListProps) {
           <PaintingCard
             key={painting.paintingId}
             painting={painting}
-            imageUrl={getPaintingImageUrl(painting.imageFileName, "h_320", false)}
+            imageUrl={getPaintingImageUrl(
+              painting.imageFileName,
+              "h_320",
+              false
+            )}
             changeModal={changeModal}
           />
         ))}

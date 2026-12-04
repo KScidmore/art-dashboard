@@ -25,7 +25,10 @@ interface GalleryMapProps {
 function GalleryMap({ lat, lng, label }: GalleryMapProps) {
   return (
     <MapContainer center={[lat, lng]} zoom={14} className="z-0 h-full w-full">
-      <TileLayer attribution="&copy; OpenStreetMap contributors" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
+      <TileLayer
+        attribution="&copy; OpenStreetMap contributors"
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
       <RecenterMap lat={lat} lng={lng} />
       <Marker position={[lat, lng]}>
         <Popup>{label}</Popup>

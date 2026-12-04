@@ -25,7 +25,9 @@ function ArtistPortrait({ artist }: ArtistPortraitProps) {
 
   return (
     <div className="relative aspect-4/3 w-full overflow-hidden rounded-md border bg-muted">
-      {!isLoaded && !hasError && (<Skeleton className="absolute inset-0 h-full w-full rounded-none bg-muted-foreground/15" />)}
+      {!isLoaded && !hasError && (
+        <Skeleton className="absolute inset-0 h-full w-full rounded-none bg-muted-foreground/15" />
+      )}
 
       {hasError ? (
         <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-muted-foreground">
@@ -73,7 +75,6 @@ function ArtistDetails({
             <p className="text-xs text-muted-foreground">
               {artist.nationality} · {lifespan}
             </p>
-            
           </div>
 
           <dl className="grid grid-cols-2 gap-3 border-t pt-3 text-sm">
