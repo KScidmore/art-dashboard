@@ -15,6 +15,7 @@ import type {
   Painting,
   ActiveModal,
 } from "@/types"
+import { useNavigate } from "react-router"
 
 interface FavoritesProps {
   open: boolean
@@ -43,9 +44,11 @@ function Favorites({
   onArtistClick,
   onGalleryClick,
 }: FavoritesProps) {
+  const navigate = useNavigate()
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[85vh] flex-col sm:max-w-2xl">
+      <DialogContent className="flex max-h-[85vh] flex-col sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Heart className="h-4 w-4 fill-current text-red-500" />
@@ -69,14 +72,18 @@ function Favorites({
             </div>
 
             <ul className="space-y-1.5 text-sm">
-              {favorites.galleries.map((gallery) => {
+              {favorites.galleries.map((gallery, index) => {
                 return (
-                  <li className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted">
+                  <li
+                    key={index}
+                    className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted"
+                  >
                     <button
                       type="button"
-                      className="min-w-0 flex-1 truncate text-left font-medium"
+                      className="min-w-0 flex-1 wrap-break-word text-left font-medium"
                       onClick={() => {
                         onGalleryClick(gallery.galleryId)
+                        navigate("/")
                         onOpenChange(false)
                       }}
                     >
@@ -108,14 +115,18 @@ function Favorites({
             </div>
 
             <ul className="space-y-1.5 text-sm">
-              {favorites.artists.map((artist) => {
+              {favorites.artists.map((artist, index) => {
                 return (
-                  <li className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted">
+                  <li
+                    key={index}
+                    className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted"
+                  >
                     <button
                       type="button"
-                      className="min-w-0 flex-1 truncate text-left font-medium"
+                      className="min-w-0 flex-1 wrap-break-word text-left font-medium"
                       onClick={() => {
                         onArtistClick(artist.artistId)
+                        navigate("/artists")
                         onOpenChange(false)
                       }}
                     >
@@ -147,12 +158,15 @@ function Favorites({
             </div>
 
             <ul className="space-y-1.5 text-sm">
-              {favorites.paintings.map((painting) => {
+              {favorites.paintings.map((painting, index) => {
                 return (
-                  <li className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted">
+                  <li
+                    key={index}
+                    className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted"
+                  >
                     <button
                       type="button"
-                      className="min-w-0 flex-1 truncate text-left font-medium"
+                      className="min-w-0 flex-1 wrap-break-word text-left font-medium"
                       onClick={() =>
                         changeModal?.(
                           "painting",

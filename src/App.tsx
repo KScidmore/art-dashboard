@@ -1,6 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useState, useEffect } from "react"
-import { HashRouter, Navigate, Route, Routes } from "react-router"
+import {
+  HashRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router"
 import type {
   Artist,
   Gallery,
@@ -19,14 +26,8 @@ import PaintingDetails from "./components/modals/PaintingDetails"
 import { Toaster } from "@/components/ui/sonner"
 import { toast } from "sonner"
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(
-  /\/+$/,
-  ""
-)
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ""
 
-/**
- * Root SPA shell handling client-side routes for the three main views.
- */
 export function App() {
   const [galleries, setGalleries] = useState<Gallery[]>([])
   const [artists, setArtists] = useState<Artist[]>([])
@@ -218,6 +219,7 @@ export function App() {
     return `https://res.cloudinary.com/funwebdev/image/upload/${size}/${folder}/${paddedFile}`
   }
 
+  console.log(paintings)
   return (
     <HashRouter>
       <About open={openModal === "about"} onOpenChange={onOpenChange} />
@@ -241,7 +243,14 @@ export function App() {
         isFavorite={isFavorite}
       />
       <div className="flex h-screen flex-col overflow-hidden bg-background text-foreground">
-        <Header changeModal={changeModal} />
+        <Header
+          changeModal={changeModal}
+          favoritesExist={
+            favorites.galleries.length > 0 ||
+            favorites.artists.length > 0 ||
+            favorites.paintings.length > 0
+          }
+        />
         <main className="min-h-0 flex-1 w-full px-6 py-4">
           {loading ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 text-muted-foreground">
@@ -297,6 +306,8 @@ export function App() {
                     paintingData={paintings}
                     changeModal={changeModal}
                     getPaintingImageUrl={getPaintingImageUrl}
+                    artistData={artists}
+                    galleryData={galleries}
                   />
                 }
               />

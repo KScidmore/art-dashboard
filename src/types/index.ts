@@ -1,5 +1,3 @@
-export type ViewName = "gallery" | "artist" | "paintings"
-
 export type ActiveModal = "painting" | "favorites" | "about" | null
 
 export interface Gallery {
@@ -36,15 +34,6 @@ export interface DominantColor {
   color?: { red: number; green: number; blue: number } | string
 }
 
-export interface Genre {
-  genreID?: number | string
-  genreId?: number | string
-  genreName: string
-  eraID?: number | string | null
-  description?: string | null
-  wikiLink?: string | null
-}
-
 export interface JsonAnnotations {
   dominantColors?: DominantColor[]
 }
@@ -76,14 +65,8 @@ export interface Painting {
   galleryCity?: string | null
   galleries?: Gallery | null
 
-  genres?: Genre[]
   genreId?: number | string | null
   genreName?: string | null
-}
-
-export interface Genre {
-  genreId?: number | string
-  genreName: string
 }
 
 export interface FavoritesList {
@@ -92,18 +75,13 @@ export interface FavoritesList {
   paintings: Painting[]
 }
 
-export type PaintingFilterType =
-  "none" | "title" | "artist" | "gallery" | "genre" | "year"
-
-export interface PaintingFilterCriteria {
-  type: PaintingFilterType
-  title?: string
-  artistId?: string
-  galleryId?: string
-  genreName?: string
-  yearLess?: string
-  yearGreater?: string
+export type PaintingFilter = {
+  title: string
+  artistId: string
+  galleryId: string
+  yearFrom: string
+  yearTo: string
 }
 
-export type PaintingsViewSortField = "artist" | "title" | "gallery" | "year"
+export type SortField = "artist" | "title" | "year"
 export type SortDirection = "asc" | "desc"

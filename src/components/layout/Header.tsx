@@ -8,9 +8,10 @@ import type { ActiveModal } from "@/types"
 
 interface HeaderProps {
   changeModal: (modal: ActiveModal) => void
+  favoritesExist?: boolean
 }
 
-function Header({ changeModal }: HeaderProps) {
+function Header({ changeModal, favoritesExist }: HeaderProps) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
 
@@ -60,7 +61,8 @@ function Header({ changeModal }: HeaderProps) {
 
         <div className="flex items-center gap-2">
           <Button
-            variant="outline"
+            variant={!favoritesExist ? "ghost" : "outline"}
+            disabled={!favoritesExist}
             size="lg"
             onClick={() => changeModal("favorites")}
           >

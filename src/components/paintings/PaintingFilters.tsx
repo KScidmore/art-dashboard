@@ -10,50 +10,23 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-export interface PaintingFilterValues {
-  title: string
-  artistId: string
-  galleryId: string
-  yearFrom: string
-  yearTo: string
-}
+import type { Painting, Artist, Gallery, PaintingFilter } from "@/types"
 
 interface PaintingsFiltersProps {
-  filters?: PaintingFilterValues
-  onChange?: (next: PaintingFilterValues) => void
-  onClear?: () => void
-  artistOptions?: { id: string; label: string }[]
-  galleryOptions?: { id: string; label: string }[]
-}
-
-const DEFAULT_FILTERS: PaintingFilterValues = {
-  title: "",
-  artistId: "all",
-  galleryId: "all",
-  yearFrom: "",
-  yearTo: "",
+  filters: PaintingFilter
+  artistData?: Artist[]
+  galleryData?: Gallery[]
+  clearFilters?: () => void
+  updateFilter?: (value: string, type: string) => void
 }
 
 function PaintingsFilters({
-  filters = DEFAULT_FILTERS,
-  onChange,
-  onClear,
-  artistOptions = [
-    { id: "1", label: "Vincent van Gogh" },
-    { id: "2", label: "Claude Monet" },
-  ],
-  galleryOptions = [
-    { id: "1", label: "Louvre Museum" },
-    { id: "2", label: "National Gallery" },
-  ],
+  filters,
+  clearFilters,
+  updateFilter,
+  artistData,
+  galleryData,
 }: PaintingsFiltersProps) {
-  const updateField = <K extends keyof PaintingFilterValues>(
-    field: K,
-    value: PaintingFilterValues[K]
-  ) => {
-    onChange?.({ ...filters, [field]: value })
-  }
-
   return (
     <section className="rounded-md border bg-card p-4 text-card-foreground">
       <div className="mb-3 flex items-center justify-between border-b pb-2">
@@ -66,7 +39,7 @@ function PaintingsFilters({
           type="button"
           variant="ghost"
           size="sm"
-          onClick={() => onClear?.()}
+          onClick={() => clearFilters?.()}
           className="h-7 gap-1.5 text-xs text-muted-foreground"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -84,7 +57,7 @@ function PaintingsFilters({
             type="text"
             placeholder="Search by painting title..."
             value={filters.title}
-            onChange={(e) => updateField("title", e.target.value)}
+            onChange={(e) => updateFilter?.(e.target.value, "title")}
           />
         </div>
 
@@ -94,16 +67,16 @@ function PaintingsFilters({
           </Label>
           <Select
             value={filters.artistId}
-            onValueChange={(value) => updateField("artistId", value)}
+            onValueChange={(value) => updateFilter?.(value, "artistId")}
           >
             <SelectTrigger id="filter-artist">
               <SelectValue placeholder="All artists" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Artists</SelectItem>
-              {artistOptions.map((artist) => (
-                <SelectItem key={artist.id} value={artist.id}>
-                  {artist.label}
+              {artistData?.map((artist) => (
+                <SelectItem key={artist.artistId} value={artist.artistId}>
+                  {artist.firstName} {artist.lastName}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -116,16 +89,16 @@ function PaintingsFilters({
           </Label>
           <Select
             value={filters.galleryId}
-            onValueChange={(value) => updateField("galleryId", value)}
+            onValueChange={(value) => updateFilter?.(value, "galleryId")}
           >
             <SelectTrigger id="filter-gallery">
               <SelectValue placeholder="All galleries" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Galleries</SelectItem>
-              {galleryOptions.map((gallery) => (
-                <SelectItem key={gallery.id} value={gallery.id}>
-                  {gallery.label}
+              {galleryData?.map((gallery) => (
+                <SelectItem key={gallery.galleryId} value={gallery.galleryId}>
+                  {gallery.galleryName}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -142,7 +115,7 @@ function PaintingsFilters({
               type="number"
               placeholder="1500"
               value={filters.yearFrom}
-              onChange={(e) => updateField("yearFrom", e.target.value)}
+              onChange={(e) => updateFilter?.(e.target.value, "yearFrom")}
             />
           </div>
 
@@ -155,7 +128,7 @@ function PaintingsFilters({
               type="number"
               placeholder="1900"
               value={filters.yearTo}
-              onChange={(e) => updateField("yearTo", e.target.value)}
+              onChange={(e) => updateFilter?.(e.target.value, "yearTo")}
             />
           </div>
         </div>

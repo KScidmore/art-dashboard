@@ -1,22 +1,19 @@
 import { useState } from "react"
-import { ArrowUpDown } from "lucide-react"
-import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import PaintingsFilters from "@/components/paintings/PaintingFilters"
 import PaintingList from "@/components/shared/PaintingList"
 
-import type { Painting, ActiveModal } from "@/types"
-
-export type PaintingSortKey = "title" | "artist" | "year"
+import type {
+  Painting,
+  ActiveModal,
+  Gallery,
+  Artist,
+  PaintingFilter,
+} from "@/types"
 
 interface PaintingsViewProps {
   paintingData: Painting[]
+  galleryData: Gallery[]
+  artistData: Artist[]
   changeModal: (modal: ActiveModal, painting?: Painting) => void
   getPaintingImageUrl: (
     imageFileName: string | number,
@@ -29,49 +26,92 @@ function PaintingsView({
   paintingData,
   changeModal,
   getPaintingImageUrl,
+  galleryData,
+  artistData,
 }: PaintingsViewProps) {
-  const [sortBy, setSortBy] = useState<PaintingSortKey>("title")
+  const staringFilters: PaintingFilter = {
+    title: "",
+    artistId: "all",
+    galleryId: "all",
+    yearFrom: "",
+    yearTo: "",
+  }
 
+  const [filters, setFilters] = useState<PaintingFilter>(staringFilters)
+
+  const clearFilters = () => {
+    setFilters(staringFilters)
+  }
+
+  const updateFilter = (value: string, type: string) => {
+    let newFilters = { ...filters }
+
+    if (type === "title") {
+      newFilters.title = value
+    } else if (type === "artistId") {
+      newFilters.artistId = value
+    } else if (type === "galleryId") {
+      newFilters.galleryId = value
+    } else if (type === "yearFrom") {
+      newFilters.yearFrom = value
+    } else if (type === "yearTo") {
+      newFilters.yearTo = value
+    }
+
+    setFilters(newFilters)
+  }
+
+  const filteredPaintings = paintingData.filter((painting) => {
+    if (filters.title !== "") {
+      const searchTitle = filters.title.toLowerCase()
+      const paintingTitle = painting.title.toLowerCase()
+      if (!paintingTitle.startsWith(searchTitle)) {
+        return false
+      }
+    }
+
+    if (filters.artistId !== "all") {
+      const artistId = painting.artists?.artistId
+      if (artistId !== filters.artistId) {
+        return false
+      }
+    }
+
+    if (filters.galleryId !== "all") {
+      const galleryId = painting.galleries?.galleryId
+      if (galleryId !== filters.galleryId) {
+        return false
+      }
+    }
+
+    if (filters.yearFrom !== "") {
+      if (Number(painting.yearOfWork) < Number(filters.yearFrom)) {
+        return false
+      }
+    }
+
+    if (filters.yearTo !== "") {
+      if (Number(painting.yearOfWork) > Number(filters.yearTo)) {
+        return false
+      }
+    }
+
+    return true
+  })
   return (
     <div className="flex h-full min-h-0 flex-col gap-4">
-      <PaintingsFilters />
+      <PaintingsFilters
+        galleryData={galleryData}
+        artistData={artistData}
+        clearFilters={clearFilters}
+        updateFilter={updateFilter}
+        filters={filters}
+      />
 
       <div className="flex min-h-0 flex-1 flex-col rounded-md border bg-card p-4 text-card-foreground">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b pb-2.5">
-          <div className="text-xs text-muted-foreground">
-            Showing{" "}
-            <span className="font-medium text-foreground">
-              {paintingData.length}
-            </span>{" "}
-            paintings
-          </div>
-
-          <div className="flex items-center gap-2">
-            <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
-            <Label
-              htmlFor="sort-paintings"
-              className="text-xs text-muted-foreground"
-            >
-              Sort by
-            </Label>
-            <Select
-              value={sortBy}
-              onValueChange={(value) => setSortBy(value as PaintingSortKey)}
-            >
-              <SelectTrigger id="sort-paintings" className="h-8 w-36 text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="title">Title</SelectItem>
-                <SelectItem value="artist">Artist</SelectItem>
-                <SelectItem value="year">Year</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
         <div className="min-h-0 overflow-y-auto">
           <PaintingList
-            paintingData={paintingData}
+            paintingData={filteredPaintings}
             changeModal={changeModal}
             getPaintingImageUrl={getPaintingImageUrl}
           />
