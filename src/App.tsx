@@ -1,13 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useState, useEffect } from "react"
-import {
-  HashRouter,
-  Navigate,
-  Route,
-  Routes,
-  useLocation,
-  useNavigate,
-} from "react-router"
+import { HashRouter, Navigate, Route, Routes } from "react-router"
 import type {
   Artist,
   Gallery,
@@ -25,10 +18,20 @@ import Favorites from "./components/modals/Favorites"
 import PaintingDetails from "./components/modals/PaintingDetails"
 import { Toaster } from "@/components/ui/sonner"
 import { toast } from "sonner"
+import {
+  getFavoritesStorage,
+  saveFavoritesStorage,
+  clearFavoritesStorage,
+} from "@/utils/favoriteStorage"
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ""
 
+/**
+ * Main app component. Manages art collection data, active modals,
+ * selected gallery/artist views, favorites state, and routing.
+ */
 export function App() {
+  // Collection states and status states
   const [galleries, setGalleries] = useState<Gallery[]>([])
   const [artists, setArtists] = useState<Artist[]>([])
   const [paintings, setPaintings] = useState<Painting[]>([])
@@ -36,6 +39,7 @@ export function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
+  // IIF to Fetch galleries, artists, and paintings
   useEffect(() => {
     ;(async function loadData() {
       setLoading(true)
@@ -69,14 +73,14 @@ export function App() {
     })()
   }, [])
 
-  // Modal States and functions
-
+  // Modal state and handlers
   const [openModal, setOpenModal] = useState<ActiveModal>(null)
   const [selectedPainting, setSelectedPainting] = useState<Painting | null>(
     null
   )
   const [selectedImageUrl, setSelectedImageUrl] = useState<string | null>(null)
 
+  // Opens a modal, sets the active painting and finds the image URL if the modal is for painting details.
   function changeModal(
     modal: ActiveModal,
     painting: Painting | null = null,
@@ -87,15 +91,17 @@ export function App() {
     setSelectedImageUrl(imageUrl)
   }
 
+  //Closes the open modal when a dialog reports an open-state change to false.
   function onOpenChange(open: boolean) {
     if (!open) {
       setOpenModal(null)
     }
   }
 
-  //Gallery View State and Functions
+  // Gallery view state and filtered paintings
   const [currentGalleryId, setCurrentGalleryId] = useState<string>("")
 
+  //Updates the current gallery ID when a gallery is selected.
   function onGalleryClick(galleryId: string) {
     setCurrentGalleryId(galleryId)
   }
@@ -103,13 +109,14 @@ export function App() {
   const currentGalleryData =
     galleries.find((e) => e.galleryId == currentGalleryId) ?? galleries[0]
 
-  const galleryPaintingData = paintings.filter(
-    (e) => e.galleryID == currentGalleryData.galleryId
-  )
+  const galleryPaintingData = currentGalleryData
+    ? paintings.filter((e) => e.galleryID == currentGalleryData.galleryId)
+    : []
 
-  //Artist View State and Functions
+  // Artist view state and filtered paintings
   const [currentArtistId, setCurrentArtistId] = useState<string>("")
 
+  //Updates the current artist ID when an artist is selected.
   function onArtistClick(artistId: string) {
     setCurrentArtistId(artistId)
   }
@@ -117,18 +124,14 @@ export function App() {
   const currentArtistData =
     artists.find((e) => e.artistId == currentArtistId) ?? artists[0]
 
-  const artistPaintingData = paintings.filter(
-    (e) => e.artistID == currentArtistData.artistId
-  )
+  const artistPaintingData = currentArtistData
+    ? paintings.filter((e) => e.artistID == currentArtistData.artistId)
+    : []
 
-  // Favorites State and Functions
+  // Favorites state, mutations, and localStorage synchronization
+  const [favorites, setFavorites] = useState<FavoritesList>(getFavoritesStorage)
 
-  const [favorites, setFavorites] = useState<FavoritesList>({
-    galleries: [],
-    artists: [],
-    paintings: [],
-  })
-
+  // Adds an item to favorites.
   function addToFavorites(item: Gallery | Artist | Painting) {
     const updatedFavorites: FavoritesList = {
       ...favorites,
@@ -163,6 +166,7 @@ export function App() {
     setFavorites(updatedFavorites)
   }
 
+  //Removes a specific item from favorites.
   function removeFromFavorites(item: Gallery | Artist | Painting) {
     const updatedFavorites: FavoritesList = {
       ...favorites,
@@ -191,11 +195,13 @@ export function App() {
     setFavorites(updatedFavorites)
   }
 
+  //Clears all saved items from favorites.
   function clearFavorites() {
     setFavorites({ galleries: [], artists: [], paintings: [] })
     toast.success("Favorites cleared successfully!")
   }
 
+  // Returns true if the gallery, artist, or painting is in favorites.
   function isFavorite(item: Gallery | Artist | Painting): boolean {
     if ("paintingId" in item) {
       return favorites.paintings.some((p) => p.paintingId === item.paintingId)
@@ -207,8 +213,24 @@ export function App() {
     return false
   }
 
-  //General Helpers
+  // Add favorites to localStorage or remove when empty
+  useEffect(() => {
+    const favsEmpty =
+      favorites.galleries.length === 0 &&
+      favorites.artists.length === 0 &&
+      favorites.paintings.length === 0
 
+    if (favsEmpty) {
+      clearFavoritesStorage()
+    } else {
+      saveFavoritesStorage(favorites)
+    }
+  }, [favorites])
+
+  // General helpers
+  /**
+   * Builds a Cloudinary image URL for a painting file name, size preset, and crop mode.
+   */
   function getPaintingImageUrl(
     imageFileName: number | string,
     size = "h_320",
@@ -219,7 +241,11 @@ export function App() {
     return `https://res.cloudinary.com/funwebdev/image/upload/${size}/${folder}/${paddedFile}`
   }
 
-  console.log(paintings)
+  const hasFavorites =
+    favorites.galleries.length > 0 ||
+    favorites.artists.length > 0 ||
+    favorites.paintings.length > 0
+
   return (
     <HashRouter>
       <About open={openModal === "about"} onOpenChange={onOpenChange} />
@@ -243,14 +269,7 @@ export function App() {
         isFavorite={isFavorite}
       />
       <div className="flex h-screen flex-col overflow-hidden bg-background text-foreground">
-        <Header
-          changeModal={changeModal}
-          favoritesExist={
-            favorites.galleries.length > 0 ||
-            favorites.artists.length > 0 ||
-            favorites.paintings.length > 0
-          }
-        />
+        <Header changeModal={changeModal} favoritesExist={hasFavorites} />
         <main className="min-h-0 flex-1 w-full px-6 py-4">
           {loading ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 text-muted-foreground">

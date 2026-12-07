@@ -10,7 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-import type { Painting, Artist, Gallery, PaintingFilter } from "@/types"
+import type { Artist, Gallery, PaintingFilter } from "@/types"
 
 interface PaintingsFiltersProps {
   filters: PaintingFilter
