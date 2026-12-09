@@ -1,6 +1,6 @@
 // AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
 // formatting, and code organization. All code logic, structure, and functionality were implemented by me.
-import { useState } from "react"
+import { useState, type RefObject } from "react"
 import PaintingCard from "@/components/shared/PaintingCard"
 import type { ActiveModal, Painting, SortField, SortDirection } from "@/types"
 import {
@@ -16,6 +16,8 @@ import { Button } from "../ui/button"
 
 interface PaintingListProps {
   paintingData: Painting[]
+  listRef: RefObject<HTMLDivElement | null>
+  resetScroll: () => void
   changeModal: (modal: ActiveModal, painting?: Painting) => void
   getPaintingImageUrl: (
     imageFileName: string | number,
@@ -32,6 +34,8 @@ function PaintingList({
   paintingData,
   changeModal,
   getPaintingImageUrl,
+  listRef,
+  resetScroll,
 }: PaintingListProps) {
   // Active sort field and direction state
   const [sortField, setSortField] = useState<SortField>("title")
@@ -40,11 +44,13 @@ function PaintingList({
   // Updates the field used to sort paintings
   const sortFieldChange = (field: SortField) => {
     setSortField(field)
+    resetScroll()
   }
 
   // Updates whether sorting is ascending or descending
   const sortDirectionChange = (direction: SortDirection) => {
     setSortDirection(direction)
+    resetScroll()
   }
 
   // Create a copy
@@ -123,8 +129,11 @@ function PaintingList({
         </div>
       </div>
 
-      {/* Scrollable grid of painting cards */}
-      <div className="mt-3 grid min-h-0 flex-1 auto-rows-max grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 lg:grid-cols-4">
+      {/* Grid of painting cards */}
+      <div
+        ref={listRef}
+        className="mt-3 grid min-h-0 flex-1 auto-rows-max grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 lg:grid-cols-4"
+      >
         {sortedPaintings.length === 0 ? (
           <div className="col-span-full text-center text-muted-foreground">
             No paintings found
@@ -137,7 +146,7 @@ function PaintingList({
               imageUrl={getPaintingImageUrl?.(
                 painting.imageFileName,
                 "h_320",
-                false
+                true
               )}
               changeModal={changeModal}
             />

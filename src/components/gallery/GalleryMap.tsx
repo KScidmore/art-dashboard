@@ -1,7 +1,14 @@
 // AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
 // formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import { useEffect } from "react"
-import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet"
+import {
+  MapContainer,
+  CircleMarker,
+  Popup,
+  TileLayer,
+  useMap,
+} from "react-leaflet"
+import "leaflet/dist/leaflet.css"
 
 interface RecenterMapProps {
   lat: number
@@ -46,9 +53,9 @@ function GalleryMap({ lat, lng, label }: GalleryMapProps) {
       <RecenterMap lat={lat} lng={lng} />
 
       {/* Location pin and popup label for the gallery */}
-      <Marker position={[lat, lng]}>
+      <CircleMarker center={[lat, lng]} radius={8}>
         <Popup>{label}</Popup>
-      </Marker>
+      </CircleMarker>
     </MapContainer>
   )
 }

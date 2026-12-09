@@ -34,7 +34,7 @@ function ArtistDetails({
           <h2 className="text-sm font-semibold">Artist Details</h2>
         </div>
 
-        <div className="mt-2.5 min-w-0 space-y-3">
+        <div className="mt-2.5 min-w-0 space-y-2">
           {/* Name and nationality */}
           <div className="min-w-0">
             <h3 className="truncate text-base font-semibold tracking-tight sm:text-lg">
@@ -59,9 +59,9 @@ function ArtistDetails({
           </dl>
 
           {/* Artist biography text */}
-          <p className="border-t pt-2.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-            {artist.details}
-          </p>
+          <div className="max-h-24 overflow-y-auto border-t pt-2 pr-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            <p>{artist.details}</p>
+          </div>
 
           {/* External reference link */}
           <div className="pt-0.5">
@@ -77,11 +77,11 @@ function ArtistDetails({
           </div>
 
           {/* Favorite button */}
-          <div className="flex items-center gap-3 pt-0.5">
+          <div className="flex items-center gap-3 pt-1">
             <Button
               type="button"
               variant={isFavorite(artist) ? "secondary" : "outline"}
-              size="sm"
+              size="lg"
               onClick={() => addToFavorites?.(artist)}
               className="gap-2"
             >

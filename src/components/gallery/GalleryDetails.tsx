@@ -32,7 +32,7 @@ function GalleryDetails({
           <h2 className="text-sm font-semibold">Gallery Details</h2>
         </div>
 
-        <div className="mt-3 space-y-3">
+        <div className="mt-3 space-y-2">
           {/* Primary and native gallery names */}
           <div>
             <h3 className="text-base font-semibold">{gallery.galleryName}</h3>

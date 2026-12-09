@@ -150,7 +150,7 @@ function PaintingsFilters({
             <Input
               id="filter-year-from"
               type="number"
-              placeholder="1500"
+              placeholder="1310"
               value={filters.yearFrom}
               onChange={(e) => updateFilter?.(e.target.value, "yearFrom")}
             />
@@ -163,7 +163,7 @@ function PaintingsFilters({
             <Input
               id="filter-year-to"
               type="number"
-              placeholder="1900"
+              placeholder="1942"
               value={filters.yearTo}
               onChange={(e) => updateFilter?.(e.target.value, "yearTo")}
             />

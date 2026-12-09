@@ -1,6 +1,6 @@
 // AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
 // formatting, and code organization. All code logic, structure, and functionality were implemented by me.
-import { useState } from "react"
+import { useState, type RefObject } from "react"
 import PaintingsFilters from "@/components/paintings/PaintingFilters"
 import PaintingList from "@/components/shared/PaintingList"
 
@@ -18,6 +18,8 @@ interface PaintingsViewProps {
   galleryData: Gallery[]
   artistData: Artist[]
   genreData: Genre[]
+  listRef: RefObject<HTMLDivElement | null>
+  resetScroll: () => void
   changeModal: (modal: ActiveModal, painting?: Painting) => void
   getPaintingImageUrl: (
     imageFileName: string | number,
@@ -37,6 +39,8 @@ function PaintingsView({
   galleryData,
   artistData,
   genreData,
+  resetScroll,
+  listRef,
 }: PaintingsViewProps) {
   // Default filter state values
   const staringFilters: PaintingFilter = {
@@ -54,6 +58,7 @@ function PaintingsView({
   // Resets all active filters back to default
   const clearFilters = () => {
     setFilters(staringFilters)
+    resetScroll()
   }
 
   // Updates a single filter field based on the input type and new value
@@ -75,6 +80,7 @@ function PaintingsView({
     }
 
     setFilters(newFilters)
+    resetScroll()
   }
 
   // Filters paintings by title prefix, artist, gallery, and year range.
@@ -147,6 +153,8 @@ function PaintingsView({
             paintingData={filteredPaintings}
             changeModal={changeModal}
             getPaintingImageUrl={getPaintingImageUrl}
+            listRef={listRef}
+            resetScroll={resetScroll}
           />
         </div>
       </div>

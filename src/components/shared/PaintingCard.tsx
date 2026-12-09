@@ -29,7 +29,7 @@ function PaintingCard({ painting, imageUrl, changeModal }: PaintingCardProps) {
       className="flex min-w-0 flex-col overflow-hidden rounded-md border text-left transition-colors hover:bg-muted"
     >
       {/* Artwork thumbnail container with loading placeholder */}
-      <div className="relative aspect-3/4 w-full overflow-hidden bg-muted">
+      <div className="relative aspect-4/3 w-full overflow-hidden bg-muted">
         {!isLoaded && (
           <Skeleton className="absolute inset-0 h-full w-full rounded-none bg-muted-foreground/15" />
         )}
@@ -47,7 +47,8 @@ function PaintingCard({ painting, imageUrl, changeModal }: PaintingCardProps) {
       <div className="min-w-0 p-2">
         <div className="truncate text-sm font-medium">{painting.title}</div>
         <div className="truncate text-xs text-muted-foreground">
-          {painting.artists?.firstName} {painting.artists?.lastName}
+          {painting.artists?.firstName} {painting.artists?.lastName} ·{" "}
+          {painting.yearOfWork}
         </div>
       </div>
     </button>

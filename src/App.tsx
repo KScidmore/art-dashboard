@@ -1,6 +1,6 @@
 // AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
 // formatting, and code organization. All code logic, structure, and functionality were implemented by me.
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { HashRouter, Navigate, Route, Routes } from "react-router"
 import type {
   Artist,
@@ -25,6 +25,7 @@ import {
   saveFavoritesStorage,
   clearFavoritesStorage,
 } from "@/utils/favoriteStorage"
+import getPaintingImageUrl from "./utils/imageUrl"
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ""
 
@@ -86,6 +87,16 @@ export function App() {
     })()
   }, [])
 
+  const listRef = useRef<HTMLDivElement | null>(null)
+
+  //Helper to reset scrollbar in PaintingsList on sort or filter change
+  //Note: Does not seem to work when sorting by artist but only in Gallery and Artist views
+  function resetScroll() {
+    if (listRef.current) {
+      listRef.current.scrollTop = 0
+    }
+  }
+
   // Modal state and handlers
   const [openModal, setOpenModal] = useState<ActiveModal>(null)
   const [selectedPainting, setSelectedPainting] = useState<Painting | null>(
@@ -117,6 +128,7 @@ export function App() {
   //Updates the current gallery ID when a gallery is selected.
   function onGalleryClick(galleryId: string) {
     setCurrentGalleryId(galleryId)
+    resetScroll()
   }
 
   const currentGalleryData =
@@ -132,6 +144,7 @@ export function App() {
   //Updates the current artist ID when an artist is selected.
   function onArtistClick(artistId: string) {
     setCurrentArtistId(artistId)
+    resetScroll()
   }
 
   const currentArtistData =
@@ -240,21 +253,6 @@ export function App() {
     }
   }, [favorites])
 
-  // General helpers
-  /**
-   * Builds a Cloudinary image URL for a painting file name, size preset, and crop mode.
-   */
-  function getPaintingImageUrl(
-    imageFileName: number | string,
-    size: string,
-    square: boolean
-  ): string {
-    const paddedFile = `${String(imageFileName).padStart(6, "0")}.jpg`
-    const folder = square ? "art/paintings/square" : "art/paintings"
-    return `https://res.cloudinary.com/funwebdev/image/upload/${size}/${folder}/${paddedFile}`
-  }
-
-  console.log(genres)
   const hasFavorites =
     favorites.galleries.length > 0 ||
     favorites.artists.length > 0 ||
@@ -314,6 +312,8 @@ export function App() {
                     addtoFavorites={addToFavorites}
                     isFavorite={isFavorite}
                     getPaintingImageUrl={getPaintingImageUrl}
+                    listRef={listRef}
+                    resetScroll={resetScroll}
                   />
                 }
               />
@@ -329,6 +329,8 @@ export function App() {
                     addtoFavorites={addToFavorites}
                     isFavorite={isFavorite}
                     getPaintingImageUrl={getPaintingImageUrl}
+                    listRef={listRef}
+                    resetScroll={resetScroll}
                   />
                 }
               />
@@ -342,6 +344,8 @@ export function App() {
                     artistData={artists}
                     galleryData={galleries}
                     genreData={genres}
+                    listRef={listRef}
+                    resetScroll={resetScroll}
                   />
                 }
               />

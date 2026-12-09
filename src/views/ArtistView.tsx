@@ -5,12 +5,15 @@ import ArtistDetails from "@/components/artist/ArtistDetails"
 import PaintingList from "@/components/shared/PaintingList"
 import { Card, CardContent } from "@/components/ui/card"
 import type { Artist, Painting, ActiveModal } from "@/types"
+import type { RefObject } from "react"
 
 interface ArtistViewProps {
   artistData: Artist[]
   currentArtist: Artist
   onArtistClick: (artistId: string) => void
   paintingData: Painting[]
+  listRef: RefObject<HTMLDivElement | null>
+  resetScroll: () => void
   changeModal: (modal: ActiveModal, painting?: Painting) => void
   addtoFavorites: (item: Artist) => void
   isFavorite: (item: Artist) => boolean
@@ -34,6 +37,8 @@ function ArtistView({
   addtoFavorites,
   isFavorite,
   getPaintingImageUrl,
+  resetScroll,
+  listRef,
 }: ArtistViewProps) {
   return (
     <div className="grid h-full min-h-0 w-full grid-cols-1 gap-6 lg:grid-cols-12">
@@ -68,6 +73,8 @@ function ArtistView({
               paintingData={paintingData}
               changeModal={changeModal}
               getPaintingImageUrl={getPaintingImageUrl}
+              listRef={listRef}
+              resetScroll={resetScroll}
             />
           </CardContent>
         </Card>

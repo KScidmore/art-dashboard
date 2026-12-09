@@ -5,11 +5,14 @@ import GalleryDetails from "@/components/gallery/GalleryDetails"
 import PaintingList from "@/components/shared/PaintingList"
 import { Card, CardContent } from "@/components/ui/card"
 import type { Gallery, Painting, ActiveModal } from "@/types"
+import type { RefObject } from "react"
 
 interface GalleryViewProps {
   galleryData: Gallery[]
   currentGallery: Gallery
   paintingData: Painting[]
+  listRef: RefObject<HTMLDivElement | null>
+  resetScroll: () => void
   onGalleryClick: (galleryId: string) => void
   changeModal: (modal: ActiveModal, painting?: Painting) => void
   addtoFavorites: (item: Gallery) => void
@@ -34,6 +37,8 @@ function GalleryView({
   addtoFavorites,
   isFavorite,
   getPaintingImageUrl,
+  listRef,
+  resetScroll,
 }: GalleryViewProps) {
   return (
     <div className="grid h-full min-h-0 w-full grid-cols-1 gap-6 lg:grid-cols-12">
@@ -68,6 +73,8 @@ function GalleryView({
               paintingData={paintingData}
               changeModal={changeModal}
               getPaintingImageUrl={getPaintingImageUrl}
+              listRef={listRef}
+              resetScroll={resetScroll}
             />
           </CardContent>
         </Card>
