@@ -1,3 +1,5 @@
+// AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
+// formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import { useState } from "react"
 import PaintingCard from "@/components/shared/PaintingCard"
 import type { ActiveModal, Painting, SortField, SortDirection } from "@/types"
@@ -22,34 +24,48 @@ interface PaintingListProps {
   ) => string
 }
 
+/**
+ * Displays a sortable grid of painting cards along with a result counter
+ * and sort field/direction controls.
+ */
 function PaintingList({
   paintingData,
   changeModal,
   getPaintingImageUrl,
 }: PaintingListProps) {
+  // Active sort field and direction state
   const [sortField, setSortField] = useState<SortField>("title")
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc")
 
+  // Updates the field used to sort paintings
   const sortFieldChange = (field: SortField) => {
     setSortField(field)
   }
 
+  // Updates whether sorting is ascending or descending
   const sortDirectionChange = (direction: SortDirection) => {
     setSortDirection(direction)
   }
 
-  const sortedPaintings = [...paintingData].sort((a, b) => {
+  // Create a copy
+  const sortedPaintings = [...paintingData]
+
+  //Sort paintings based on given parameters
+  sortedPaintings.sort((a, b) => {
     let result = 0
 
+    // Compare by painting title
     if (sortField === "title") {
       result = (a.title ?? "").localeCompare(b.title ?? "")
     } else if (sortField === "artist") {
+      // Compare by artist full name
       const aArtist =
         `${a.artists?.firstName ?? ""} ${a.artists?.lastName ?? ""}`.trim()
       const bArtist =
         `${b.artists?.firstName ?? ""} ${b.artists?.lastName ?? ""}`.trim()
       result = aArtist.localeCompare(bArtist)
     } else if (sortField === "year") {
+      // Compare by year of work
       result = Number(a.yearOfWork ?? 0) - Number(b.yearOfWork ?? 0)
     }
 
@@ -58,6 +74,7 @@ function PaintingList({
 
   return (
     <div className="flex h-full flex-col">
+      {/* Header bar with result count and sorting controls */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b pb-2.5">
         <div className="text-xs text-muted-foreground">
           Showing{" "}
@@ -68,6 +85,7 @@ function PaintingList({
         </div>
 
         <div className="flex items-center gap-2">
+          {/* Toggle between ascending and descending order */}
           <Button
             type="button"
             variant="outline"
@@ -105,19 +123,26 @@ function PaintingList({
         </div>
       </div>
 
+      {/* Scrollable grid of painting cards */}
       <div className="mt-3 grid min-h-0 flex-1 auto-rows-max grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 lg:grid-cols-4">
-        {sortedPaintings.map((painting) => (
-          <PaintingCard
-            key={painting.paintingId}
-            painting={painting}
-            imageUrl={getPaintingImageUrl?.(
-              painting.imageFileName,
-              "h_320",
-              false
-            )}
-            changeModal={changeModal}
-          />
-        ))}
+        {sortedPaintings.length === 0 ? (
+          <div className="col-span-full text-center text-muted-foreground">
+            No paintings found
+          </div>
+        ) : (
+          sortedPaintings.map((painting) => (
+            <PaintingCard
+              key={painting.paintingId}
+              painting={painting}
+              imageUrl={getPaintingImageUrl?.(
+                painting.imageFileName,
+                "h_320",
+                false
+              )}
+              changeModal={changeModal}
+            />
+          ))
+        )}
       </div>
     </div>
   )

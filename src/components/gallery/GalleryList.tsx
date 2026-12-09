@@ -1,3 +1,5 @@
+// AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
+// formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import type { Gallery } from "@/types"
 
 interface GalleryListProps {
@@ -6,6 +8,9 @@ interface GalleryListProps {
   onGalleryClick: (galleryId: string) => void
 }
 
+/**
+ * A scrollable list of galleries with city and country details,
+ */
 function GalleryList({
   galleryData,
   currentGalleryId,
@@ -17,12 +22,15 @@ function GalleryList({
         <h2 className="text-sm font-semibold">Galleries</h2>
       </div>
 
+      {/* Scrollable gallery list */}
       <ul className="mt-3 min-h-0 flex-1 space-y-1 overflow-y-auto">
         {galleryData.map((gallery) => {
+          // Highlight the currently active gallery
           const isSelected = gallery.galleryId === currentGalleryId
 
           return (
             <li key={gallery.galleryId}>
+              {/* Gallery selection button */}
               <button
                 type="button"
                 onClick={() => onGalleryClick(gallery.galleryId)}

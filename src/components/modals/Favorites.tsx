@@ -1,3 +1,5 @@
+// AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
+// formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import { Heart, Trash2 } from "lucide-react"
 import {
   Dialog,
@@ -33,6 +35,10 @@ interface FavoritesProps {
   onGalleryClick: (galleryId: string) => void
 }
 
+/**
+ * Displays a modal dialog listing saved galleries, artists, and paintings,
+ * allows navigation to selected items, individual removal, or clearing all.
+ */
 function Favorites({
   open,
   onOpenChange,
@@ -44,11 +50,13 @@ function Favorites({
   onArtistClick,
   onGalleryClick,
 }: FavoritesProps) {
+  // Router navigation for jumping to gallery or artist views
   const navigate = useNavigate()
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[85vh] flex-col sm:max-w-4xl">
+        {/* Modal title and instructions */}
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Heart className="h-4 w-4 fill-current text-red-500" />
@@ -61,6 +69,7 @@ function Favorites({
         </DialogHeader>
 
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto py-2 md:grid-cols-3">
+          {/* Saved galleries list */}
           <section className="flex flex-col rounded-md border p-3">
             <div className="mb-2 flex items-center justify-between border-b pb-1.5">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -72,10 +81,10 @@ function Favorites({
             </div>
 
             <ul className="space-y-1.5 text-sm">
-              {favorites.galleries.map((gallery, index) => {
+              {favorites.galleries.map((gallery) => {
                 return (
                   <li
-                    key={index}
+                    key={gallery.galleryId}
                     className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted"
                   >
                     <button
@@ -104,6 +113,7 @@ function Favorites({
             </ul>
           </section>
 
+          {/* Saved artists list */}
           <section className="flex flex-col rounded-md border p-3">
             <div className="mb-2 flex items-center justify-between border-b pb-1.5">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -115,10 +125,10 @@ function Favorites({
             </div>
 
             <ul className="space-y-1.5 text-sm">
-              {favorites.artists.map((artist, index) => {
+              {favorites.artists.map((artist) => {
                 return (
                   <li
-                    key={index}
+                    key={artist.artistId}
                     className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted"
                   >
                     <button
@@ -147,6 +157,7 @@ function Favorites({
             </ul>
           </section>
 
+          {/* Saved paintings list */}
           <section className="flex flex-col rounded-md border p-3">
             <div className="mb-2 flex items-center justify-between border-b pb-1.5">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -158,10 +169,10 @@ function Favorites({
             </div>
 
             <ul className="space-y-1.5 text-sm">
-              {favorites.paintings.map((painting, index) => {
+              {favorites.paintings.map((painting) => {
                 return (
                   <li
-                    key={index}
+                    key={painting.paintingId}
                     className="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 transition-colors hover:bg-muted"
                   >
                     <button
@@ -197,6 +208,7 @@ function Favorites({
           </section>
         </div>
 
+        {/* Footer for clearing favorites or closing the modal */}
         <DialogFooter className="flex-row items-center justify-between gap-2 border-t pt-3 sm:justify-between">
           <Button
             type="button"

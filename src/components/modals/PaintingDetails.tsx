@@ -1,3 +1,5 @@
+// AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
+// formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import { ExternalLink, Heart } from "lucide-react"
 import {
   Dialog,
@@ -8,7 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import type { Painting, DominantColor } from "@/types"
+import type { Painting, DominantColor, Genre } from "@/types"
 
 interface PaintingDetailsProps {
   open: boolean
@@ -19,6 +21,11 @@ interface PaintingDetailsProps {
   isFavorite: (item: Painting) => boolean
 }
 
+/**
+ * Displays a modal dialog with full details for a selected painting,
+ * including image, painting details, genres, dominant color swatches,
+ * external links, and a favorite toggle.
+ */
 function PaintingDetails({
   open,
   painting,
@@ -27,64 +34,93 @@ function PaintingDetails({
   addToFavorites,
   isFavorite,
 }: PaintingDetailsProps) {
+  // Dont display dialog when no painting is selected
   if (!painting) {
     return null
   }
+
+  const genres = painting.genres ?? []
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[90vh] flex-col sm:max-w-4xl">
+        {/* Painting title, artist name, and year */}
         <DialogHeader>
-          <DialogTitle>{painting?.title}</DialogTitle>
+          <DialogTitle>{painting.title}</DialogTitle>
           <DialogDescription>
-            {painting?.artists?.firstName} {painting?.artists?.lastName} ·{" "}
-            {painting?.yearOfWork}
+            {painting.artists?.firstName} {painting.artists?.lastName} ·{" "}
+            {painting.yearOfWork}
           </DialogDescription>
         </DialogHeader>
 
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 overflow-y-auto py-2 md:grid-cols-12">
+          {/* painting image */}
           <div className="flex items-center justify-center rounded-md border bg-muted p-3 md:col-span-5">
             <div className="flex aspect-3/4 w-full items-center justify-center rounded border bg-background text-xs text-muted-foreground">
               <img
                 src={imageUrl ?? ""}
-                alt={painting?.title}
+                alt={painting.title}
                 className="h-full w-full object-cover"
               />
             </div>
           </div>
 
           <div className="flex flex-col space-y-4 md:col-span-7">
+            {/* Painting details */}
             <dl className="grid grid-cols-2 gap-3 text-sm">
               <div>
                 <dt className="text-xs text-muted-foreground">Gallery</dt>
                 <dd className="font-medium">
-                  {painting?.galleries?.galleryName}
+                  {painting.galleries?.galleryName}
                 </dd>
               </div>
 
               <div>
                 <dt className="text-xs text-muted-foreground">Medium</dt>
-                <dd className="font-medium">{painting?.medium}</dd>
+                <dd className="font-medium">{painting.medium}</dd>
               </div>
 
               <div>
                 <dt className="text-xs text-muted-foreground">Dimensions</dt>
                 <dd className="font-medium">
-                  {painting?.width} × {painting?.height}
+                  {painting.width} × {painting.height}
                 </dd>
               </div>
 
               <div>
                 <dt className="text-xs text-muted-foreground">Copyright</dt>
-                <dd className="font-medium">{painting?.copyrightText}</dd>
+                <dd className="font-medium">{painting.copyrightText}</dd>
               </div>
             </dl>
 
+            {/* Genres */}
+            <div className="border-t pt-3">
+              <div className="mb-2 text-xs text-muted-foreground">Genres</div>
+              {genres.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {genres.map((genre: Genre) => (
+                    <span
+                      key={genre.genreID}
+                      className="rounded-md border bg-muted/50 px-2 py-0.5 text-xs font-medium"
+                    >
+                      {genre.genreName}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  No genres listed.
+                </p>
+              )}
+            </div>
+
+            {/* Dominant color swatches */}
             <div className="border-t pt-3">
               <div className="mb-2 text-xs text-muted-foreground">
                 Dominant Colors
               </div>
               <div className="flex flex-wrap gap-2">
-                {painting?.jsonAnnotations?.dominantColors?.map(
+                {painting.jsonAnnotations?.dominantColors?.map(
                   (color: DominantColor, index: number) => (
                     <div
                       key={index}
@@ -101,19 +137,21 @@ function PaintingDetails({
               </div>
             </div>
 
+            {/* Painting description */}
             <div className="border-t pt-3">
               <div className="mb-1 text-xs text-muted-foreground">
                 Description
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                {painting?.description
-                  ? painting?.description
+                {painting.description
+                  ? painting.description
                   : "No description available."}
               </p>
             </div>
 
+            {/* Museum and Wikipedia links */}
             <div className="flex flex-wrap gap-4 pt-1 text-sm">
-              {painting?.museumLink && (
+              {painting.museumLink && (
                 <a
                   href={painting.museumLink}
                   target="_blank"
@@ -125,7 +163,7 @@ function PaintingDetails({
                 </a>
               )}
 
-              {painting?.wikiLink && (
+              {painting.wikiLink && (
                 <a
                   href={painting.wikiLink}
                   target="_blank"
@@ -140,6 +178,7 @@ function PaintingDetails({
           </div>
         </div>
 
+        {/* Footer for adding to favorites or closing the modal */}
         <DialogFooter className="flex-row items-center justify-between gap-2 border-t pt-3 sm:justify-between">
           <Button
             type="button"

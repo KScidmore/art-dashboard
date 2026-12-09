@@ -1,3 +1,5 @@
+// AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
+// formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import GalleryMap from "@/components/gallery/GalleryMap"
 import type { Gallery } from "@/types"
 import { Button } from "@/components/ui/button"
@@ -9,6 +11,10 @@ interface GalleryDetailsProps {
   isFavorite: (item: Gallery) => boolean
 }
 
+/**
+ * Displays detailed information for a selected gallery with an
+ * interactive map
+ */
 function GalleryDetails({
   gallery,
   addtoFavorites,
@@ -19,12 +25,15 @@ function GalleryDetails({
 
   return (
     <div className="grid h-full min-h-0 grid-cols-1 gap-4 md:grid-cols-12">
+      {/* Left column: gallery metadata and favorite control */}
       <div className="flex min-h-0 flex-col overflow-y-auto md:col-span-7">
+        {/* Section header */}
         <div className="shrink-0 border-b pb-2">
           <h2 className="text-sm font-semibold">Gallery Details</h2>
         </div>
 
         <div className="mt-3 space-y-3">
+          {/* Primary and native gallery names */}
           <div>
             <h3 className="text-base font-semibold">{gallery.galleryName}</h3>
             <p className="text-xs text-muted-foreground">
@@ -32,6 +41,7 @@ function GalleryDetails({
             </p>
           </div>
 
+          {/* Address and website details */}
           <dl className="space-y-2 border-t pt-3 text-sm">
             <div>
               <dt className="text-xs text-muted-foreground">Location</dt>
@@ -58,6 +68,8 @@ function GalleryDetails({
               </dd>
             </div>
           </dl>
+
+          {/* Favorite toggle*/}
           <div className="flex items-center gap-3 pt-1">
             <Button
               type="button"
@@ -77,6 +89,7 @@ function GalleryDetails({
         </div>
       </div>
 
+      {/* Embedded location map */}
       <div className="min-h-48 w-full overflow-hidden rounded-md border bg-muted md:col-span-5">
         <GalleryMap lat={lat} lng={lng} label={gallery.galleryName} />
       </div>

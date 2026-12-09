@@ -1,10 +1,16 @@
+// AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
+// formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import type { Artist } from "@/types"
+
 interface ArtistListProps {
   artistData: Artist[]
   currentArtistId: string
   onArtistClick: (artistId: string) => void
 }
 
+/**
+ * Scrollable list of artists with their nationality
+ */
 function ArtistList({
   artistData,
   currentArtistId,
@@ -16,12 +22,15 @@ function ArtistList({
         <h2 className="text-sm font-semibold">Artists</h2>
       </div>
 
+      {/* Artist selection list */}
       <ul className="mt-3 min-h-0 flex-1 space-y-1 overflow-y-auto">
         {artistData.map((artist) => {
+          // Highlight the currently selected artist
           const isSelected = artist.artistId === currentArtistId
 
           return (
             <li key={artist.artistId}>
+              {/* Artist selection button */}
               <button
                 type="button"
                 onClick={() => onArtistClick(artist.artistId)}

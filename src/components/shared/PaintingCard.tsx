@@ -1,3 +1,5 @@
+// AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
+// formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import { useState } from "react"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { Painting, ActiveModal } from "@/types"
@@ -12,7 +14,12 @@ interface PaintingCardProps {
   ) => void
 }
 
+/**
+ * Displays a clickable painting card with image loading, a skeleton
+ * placeholder, and title and artist.
+ */
 function PaintingCard({ painting, imageUrl, changeModal }: PaintingCardProps) {
+  // Tracks whether the painting image has finished loading
   const [isLoaded, setIsLoaded] = useState(false)
 
   return (
@@ -21,7 +28,8 @@ function PaintingCard({ painting, imageUrl, changeModal }: PaintingCardProps) {
       onClick={() => changeModal("painting", painting, imageUrl)}
       className="flex min-w-0 flex-col overflow-hidden rounded-md border text-left transition-colors hover:bg-muted"
     >
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-muted">
+      {/* Artwork thumbnail container with loading placeholder */}
+      <div className="relative aspect-3/4 w-full overflow-hidden bg-muted">
         {!isLoaded && (
           <Skeleton className="absolute inset-0 h-full w-full rounded-none bg-muted-foreground/15" />
         )}
@@ -35,10 +43,11 @@ function PaintingCard({ painting, imageUrl, changeModal }: PaintingCardProps) {
         />
       </div>
 
+      {/* Painting title and artist name */}
       <div className="min-w-0 p-2">
         <div className="truncate text-sm font-medium">{painting.title}</div>
         <div className="truncate text-xs text-muted-foreground">
-          {painting.artistName}
+          {painting.artists?.firstName} {painting.artists?.lastName}
         </div>
       </div>
     </button>

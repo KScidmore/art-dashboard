@@ -1,3 +1,5 @@
+// AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
+// formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import { useState } from "react"
 import PaintingsFilters from "@/components/paintings/PaintingFilters"
 import PaintingList from "@/components/shared/PaintingList"
@@ -8,12 +10,14 @@ import type {
   Gallery,
   Artist,
   PaintingFilter,
+  Genre,
 } from "@/types"
 
 interface PaintingsViewProps {
   paintingData: Painting[]
   galleryData: Gallery[]
   artistData: Artist[]
+  genreData: Genre[]
   changeModal: (modal: ActiveModal, painting?: Painting) => void
   getPaintingImageUrl: (
     imageFileName: string | number,
@@ -22,27 +26,37 @@ interface PaintingsViewProps {
   ) => string
 }
 
+/**
+ * Displays the searchable and filterable paintings view along with
+ * filter controls and the filtered painting list.
+ */
 function PaintingsView({
   paintingData,
   changeModal,
   getPaintingImageUrl,
   galleryData,
   artistData,
+  genreData,
 }: PaintingsViewProps) {
+  // Default filter state values
   const staringFilters: PaintingFilter = {
     title: "",
     artistId: "all",
     galleryId: "all",
+    genreName: "all",
     yearFrom: "",
     yearTo: "",
   }
 
+  // Active painting filter state.
   const [filters, setFilters] = useState<PaintingFilter>(staringFilters)
 
+  // Resets all active filters back to default
   const clearFilters = () => {
     setFilters(staringFilters)
   }
 
+  // Updates a single filter field based on the input type and new value
   const updateFilter = (value: string, type: string) => {
     let newFilters = { ...filters }
 
@@ -56,12 +70,16 @@ function PaintingsView({
       newFilters.yearFrom = value
     } else if (type === "yearTo") {
       newFilters.yearTo = value
+    } else if (type === "genreName") {
+      newFilters.genreName = value
     }
 
     setFilters(newFilters)
   }
 
+  // Filters paintings by title prefix, artist, gallery, and year range.
   const filteredPaintings = paintingData.filter((painting) => {
+    // Match case-insensitive title prefix
     if (filters.title !== "") {
       const searchTitle = filters.title.toLowerCase()
       const paintingTitle = painting.title.toLowerCase()
@@ -70,6 +88,7 @@ function PaintingsView({
       }
     }
 
+    // Match selected artist
     if (filters.artistId !== "all") {
       const artistId = painting.artists?.artistId
       if (artistId !== filters.artistId) {
@@ -77,6 +96,7 @@ function PaintingsView({
       }
     }
 
+    // Match selected gallery.
     if (filters.galleryId !== "all") {
       const galleryId = painting.galleries?.galleryId
       if (galleryId !== filters.galleryId) {
@@ -84,25 +104,38 @@ function PaintingsView({
       }
     }
 
+    // Exclude paintings created before yearFrom
     if (filters.yearFrom !== "") {
       if (Number(painting.yearOfWork) < Number(filters.yearFrom)) {
         return false
       }
     }
 
+    // Exclude paintings created after yearTo
     if (filters.yearTo !== "") {
       if (Number(painting.yearOfWork) > Number(filters.yearTo)) {
+        return false
+      }
+    }
+    // Match selected genre
+    if (filters.genreName !== "all") {
+      const hasGenre = painting.genres?.some(
+        (genre) => genre.genreName === filters.genreName
+      )
+      if (!hasGenre) {
         return false
       }
     }
 
     return true
   })
+
   return (
     <div className="flex h-full min-h-0 flex-col gap-4">
       <PaintingsFilters
         galleryData={galleryData}
         artistData={artistData}
+        genreData={genreData}
         clearFilters={clearFilters}
         updateFilter={updateFilter}
         filters={filters}

@@ -1,5 +1,12 @@
+/**
+ * Shared TypeScript types and interfaces for art collection objects,
+ * UI modals, filters, sorting options, and saved favorites.
+ */
+
+// Active modal identifier state
 export type ActiveModal = "painting" | "favorites" | "about" | null
 
+// Gallery structure returned by the API
 export interface Gallery {
   galleryId: string
   galleryName: string
@@ -15,6 +22,7 @@ export interface Gallery {
   googlePlaceID?: string | null
 }
 
+// Artist structure returned by the API
 export interface Artist {
   artistId: string
   firstName?: string | null
@@ -27,6 +35,7 @@ export interface Artist {
   artistLink: string
 }
 
+// Color swatch data inside painting JSON annotations
 export interface DominantColor {
   name: string
   hex?: string
@@ -34,10 +43,20 @@ export interface DominantColor {
   color?: { red: number; green: number; blue: number } | string
 }
 
+// JSON data attached to a painting record
 export interface JsonAnnotations {
   dominantColors?: DominantColor[]
 }
 
+export interface Genre {
+  genreID: number | string
+  genreName: string
+  eraID?: number | string | null
+  description?: string | null
+  wikiLink?: string | null
+}
+
+// Painting structure returned by the API
 export interface Painting {
   paintingId: number | string
   title: string
@@ -65,23 +84,28 @@ export interface Painting {
   galleryCity?: string | null
   galleries?: Gallery | null
 
+  genres?: Genre[] | null
   genreId?: number | string | null
   genreName?: string | null
 }
 
+// Collection of user-saved favorites
 export interface FavoritesList {
   galleries: Gallery[]
   artists: Artist[]
   paintings: Painting[]
 }
 
+// Filter criteria used on the paintings view
 export type PaintingFilter = {
   title: string
   artistId: string
+  genreName: string
   galleryId: string
   yearFrom: string
   yearTo: string
 }
 
+// Painting sort fields and directions
 export type SortField = "artist" | "title" | "year"
 export type SortDirection = "asc" | "desc"

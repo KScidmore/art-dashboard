@@ -1,3 +1,5 @@
+// AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
+// formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import { RotateCcw, SlidersHorizontal } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -10,25 +12,32 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-import type { Artist, Gallery, PaintingFilter } from "@/types"
+import type { Artist, Gallery, PaintingFilter, Genre } from "@/types"
 
 interface PaintingsFiltersProps {
   filters: PaintingFilter
-  artistData?: Artist[]
+  artistData: Artist[]
+  genreData: Genre[]
   galleryData?: Gallery[]
   clearFilters?: () => void
   updateFilter?: (value: string, type: string) => void
 }
 
+/**
+ * Filter controls for searching paintings by title, artist,
+ * genre, gallery, and year range. Chose to do full filtering
+ */
 function PaintingsFilters({
   filters,
   clearFilters,
   updateFilter,
   artistData,
+  genreData,
   galleryData,
 }: PaintingsFiltersProps) {
   return (
     <section className="rounded-md border bg-card p-4 text-card-foreground">
+      {/* Header and clear-filters button */}
       <div className="mb-3 flex items-center justify-between border-b pb-2">
         <div className="flex items-center gap-2">
           <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
@@ -47,8 +56,10 @@ function PaintingsFilters({
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="space-y-1.5 lg:col-span-2">
+      {/* Filter inputs for title, artist, genre, gallery, and year */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-7">
+        {/* Title search input */}
+        <div className="min-w-0 space-y-1.5 lg:col-span-2">
           <Label htmlFor="filter-title" className="text-xs">
             Title
           </Label>
@@ -61,7 +72,8 @@ function PaintingsFilters({
           />
         </div>
 
-        <div className="space-y-1.5">
+        {/* Artist dropdown filter */}
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="filter-artist" className="text-xs">
             Artist
           </Label>
@@ -69,7 +81,7 @@ function PaintingsFilters({
             value={filters.artistId}
             onValueChange={(value) => updateFilter?.(value, "artistId")}
           >
-            <SelectTrigger id="filter-artist">
+            <SelectTrigger id="filter-artist" className="w-full">
               <SelectValue placeholder="All artists" />
             </SelectTrigger>
             <SelectContent>
@@ -83,7 +95,31 @@ function PaintingsFilters({
           </Select>
         </div>
 
-        <div className="space-y-1.5">
+        {/* Genre dropdown filter */}
+        <div className="min-w-0 space-y-1.5">
+          <Label htmlFor="filter-genre" className="text-xs">
+            Genre
+          </Label>
+          <Select
+            value={filters.genreName ?? "all"}
+            onValueChange={(value) => updateFilter?.(value, "genreName")}
+          >
+            <SelectTrigger id="filter-genre" className="w-full">
+              <SelectValue placeholder="All genres" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Genres</SelectItem>
+              {genreData?.map((genre) => (
+                <SelectItem key={genre.genreID} value={genre.genreName}>
+                  {genre.genreName}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Gallery dropdown filter */}
+        <div className="min-w-0 space-y-1.5">
           <Label htmlFor="filter-gallery" className="text-xs">
             Gallery
           </Label>
@@ -91,7 +127,7 @@ function PaintingsFilters({
             value={filters.galleryId}
             onValueChange={(value) => updateFilter?.(value, "galleryId")}
           >
-            <SelectTrigger id="filter-gallery">
+            <SelectTrigger id="filter-gallery" className="w-full">
               <SelectValue placeholder="All galleries" />
             </SelectTrigger>
             <SelectContent>
@@ -105,8 +141,9 @@ function PaintingsFilters({
           </Select>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <div className="space-y-1.5">
+        {/* Start and end year inputs */}
+        <div className="grid min-w-0 grid-cols-2 gap-2 lg:col-span-2">
+          <div className="min-w-0 space-y-1.5">
             <Label htmlFor="filter-year-from" className="text-xs">
               From Year
             </Label>
@@ -119,7 +156,7 @@ function PaintingsFilters({
             />
           </div>
 
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <Label htmlFor="filter-year-to" className="text-xs">
               To Year
             </Label>

@@ -1,4 +1,5 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+// AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
+// formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 import { useState, useEffect } from "react"
 import { HashRouter, Navigate, Route, Routes } from "react-router"
 import type {
@@ -7,6 +8,7 @@ import type {
   Painting,
   ActiveModal,
   FavoritesList,
+  Genre,
 } from "./types"
 import Header from "./components/layout/Header"
 import GalleryView from "./views/GalleryView"
@@ -35,6 +37,7 @@ export function App() {
   const [galleries, setGalleries] = useState<Gallery[]>([])
   const [artists, setArtists] = useState<Artist[]>([])
   const [paintings, setPaintings] = useState<Painting[]>([])
+  const [genres, setGenres] = useState<Genre[]>([])
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -46,25 +49,35 @@ export function App() {
       setError(null)
 
       try {
-        const [galleriesRes, artistsRes, paintingsRes] = await Promise.all([
-          fetch(`${API_BASE_URL}/api/galleries`),
-          fetch(`${API_BASE_URL}/api/artists`),
-          fetch(`${API_BASE_URL}/api/paintings`),
-        ])
+        const [galleriesRes, artistsRes, paintingsRes, genresRes] =
+          await Promise.all([
+            fetch(`${API_BASE_URL}/api/galleries`),
+            fetch(`${API_BASE_URL}/api/artists`),
+            fetch(`${API_BASE_URL}/api/paintings`),
+            fetch(`${API_BASE_URL}/api/genres`),
+          ])
 
-        if (!galleriesRes.ok || !artistsRes.ok || !paintingsRes.ok) {
+        if (
+          !galleriesRes.ok ||
+          !artistsRes.ok ||
+          !paintingsRes.ok ||
+          !genresRes.ok
+        ) {
           throw new Error("One or more API requests Failed")
         }
 
-        const [galleriesData, artistsData, paintingsData] = await Promise.all([
-          galleriesRes.json() as Promise<Gallery[]>,
-          artistsRes.json() as Promise<Artist[]>,
-          paintingsRes.json() as Promise<Painting[]>,
-        ])
+        const [galleriesData, artistsData, paintingsData, genresData] =
+          await Promise.all([
+            galleriesRes.json() as Promise<Gallery[]>,
+            artistsRes.json() as Promise<Artist[]>,
+            paintingsRes.json() as Promise<Painting[]>,
+            genresRes.json() as Promise<Genre[]>,
+          ])
 
         setGalleries(galleriesData)
         setArtists(artistsData)
         setPaintings(paintingsData)
+        setGenres(genresData)
       } catch (err) {
         setError("Failed to load data")
       } finally {
@@ -233,14 +246,15 @@ export function App() {
    */
   function getPaintingImageUrl(
     imageFileName: number | string,
-    size = "h_320",
-    square = false
+    size: string,
+    square: boolean
   ): string {
     const paddedFile = `${String(imageFileName).padStart(6, "0")}.jpg`
     const folder = square ? "art/paintings/square" : "art/paintings"
     return `https://res.cloudinary.com/funwebdev/image/upload/${size}/${folder}/${paddedFile}`
   }
 
+  console.log(genres)
   const hasFavorites =
     favorites.galleries.length > 0 ||
     favorites.artists.length > 0 ||
@@ -327,6 +341,7 @@ export function App() {
                     getPaintingImageUrl={getPaintingImageUrl}
                     artistData={artists}
                     galleryData={galleries}
+                    genreData={genres}
                   />
                 }
               />
