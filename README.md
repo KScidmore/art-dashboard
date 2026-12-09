@@ -29,5 +29,5 @@ This project is a single-page web application built using **React**, **TypeScrip
 - **Backend API:** https://github.com/KScidmore/Art-API
 
 ## AI and Tool Disclosure
-- AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling, formatting, and code organization. All code logic, structure, and functionality were implemented by me.
+- Generative AI and tools such as prettier were used to assist with general styling, formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 
