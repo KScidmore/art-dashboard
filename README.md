@@ -1,4 +1,4 @@
-# Art Gallery App
+# Art Dashboard App
 
 ## Overview
 
@@ -20,3 +20,11 @@ This project is a single-page web application built using **React**, **TypeScrip
 - **Catalog Browsing & Filtering:** Browse and filter paintings by artist, gallery, genre, era, title, or year range.
 - **Artwork Details & Swatches:** Displays artwork metadata, external museum and Wikipedia links, and dominant color swatches.
 - **Favorites:** Tracks saved paintings during a session.
+
+## Live Site
+- **Deployed App:** https://kscidmore.github.io/art-dashboard-prod/
+
+## Repositories
+- **Production Build:** https://github.com/KScidmore/art-dashboard-prod
+- **Backend API:** https://github.com/KScidmore/Art-API
+
