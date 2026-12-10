@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project is a single-page web application built using **React**, **TypeScript**, and **Tailwind CSS**, connected to the Art Database API (`https://github.com/KScidmore/Art-API)`) for browsing and inspecting paintings, artists and galleries.
+This project is a single-page web application built using **React**, **TypeScript**, and **Tailwind CSS**, connected to the Art Database API (`https://github.com/KScidmore/Art-API`) for browsing and inspecting paintings, artists and galleries.
 
 ## Built With
 
@@ -29,6 +29,15 @@ This project is a single-page web application built using **React**, **TypeScrip
 
 - **Production Build:** https://github.com/KScidmore/art-dashboard-prod
 - **Backend API:** https://github.com/KScidmore/Art-API
+
+## Resources
+
+- [shadcn/ui Documentation](https://ui.shadcn.com/docs)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+- [React Documentation](https://react.dev)
+- [React Leaflet Documentation](https://react-leaflet.js.org/)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [Lucide Icons](https://lucide.dev)
 
 ## AI and Tool Disclosure
 
