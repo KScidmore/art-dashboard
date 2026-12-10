@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project is a single-page web application built using **React**, **TypeScript**, and **Tailwind CSS**, connected to the Art Database API (`https://github.com/KScidmore/Art-API)`) for browsing and inspecting paintings, artists and galleries. Incoming API data is parsed before populating application state, and modals and favorites are coordinated across the gallery interface.
+This project is a single-page web application built using **React**, **TypeScript**, and **Tailwind CSS**, connected to the Art Database API (`https://github.com/KScidmore/Art-API)`) for browsing and inspecting paintings, artists and galleries.
 
 ## Built With
 
@@ -22,12 +22,14 @@ This project is a single-page web application built using **React**, **TypeScrip
 - **Favorites:** Tracks saved paintings during a session.
 
 ## Live Site
+
 - **Deployed App:** https://kscidmore.github.io/art-dashboard-prod/
 
 ## Repositories
+
 - **Production Build:** https://github.com/KScidmore/art-dashboard-prod
 - **Backend API:** https://github.com/KScidmore/Art-API
 
 ## AI and Tool Disclosure
-- Generative AI and tools such as prettier were used to assist with general styling, formatting, and code organization. All code logic, structure, and functionality were implemented by me.
 
+- Generative AI and tools such as prettier were used to assist with general styling, formatting, and code organization. All code logic, structure, and functionality were implemented by me.
