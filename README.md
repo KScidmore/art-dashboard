@@ -30,7 +30,7 @@ This project is a single-page web application built using **React**, **TypeScrip
 - **Production Build:** https://github.com/KScidmore/art-dashboard-prod
 - **Backend API:** https://github.com/KScidmore/Art-API
 
-## Resources
+## Resources Used
 
 - [shadcn/ui Documentation](https://ui.shadcn.com/docs)
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
