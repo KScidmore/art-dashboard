@@ -27,7 +27,7 @@ function About({ open, onOpenChange }: AboutProps) {
       <DialogContent className="flex max-h-[85vh] flex-col sm:max-w-md">
         {/* Modal title, course context, and author credit */}
         <DialogHeader>
-          <DialogTitle>About Art Gallery Browser</DialogTitle>
+          <DialogTitle>About Art Dashboard</DialogTitle>
           <DialogDescription>
             COMP 4513 — Web 3 Assignment · Kyle Scidmore
           </DialogDescription>
