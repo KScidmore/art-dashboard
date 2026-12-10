@@ -19,7 +19,7 @@ This project is a single-page web application built using **React**, **TypeScrip
 
 - **Catalog Browsing & Filtering:** Browse and filter paintings by artist, gallery, genre, title, or year range.
 - **Artwork Details & Swatches:** Displays artwork metadata, external museum and Wikipedia links, and dominant color swatches.
-- **Favorites:** Tracks saved paintings during a session.
+- **Favorites:** Tracks saved paintings via local storage
 
 ## Live Site
 
