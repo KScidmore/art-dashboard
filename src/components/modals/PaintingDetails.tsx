@@ -1,5 +1,6 @@
 // AI and tool use Use Disclosure: Generative AI and tools such as prettier were used to assist with general styling,
 // formatting, and code organization. All code logic, structure, and functionality were implemented by me.
+import { useEffect, useState } from "react"
 import { ExternalLink, Heart } from "lucide-react"
 import {
   Dialog,
@@ -10,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import type { Painting, DominantColor, Genre } from "@/types"
 
 interface PaintingDetailsProps {
@@ -22,9 +24,9 @@ interface PaintingDetailsProps {
 }
 
 /**
- * Displays a modal dialog with full details for a selected painting,
+ * Displays a modal dialog with details for a selected painting,
  * including image, painting details, genres, dominant color swatches,
- * external links, and a favorite toggle.
+ * external links, and a favorite toggle
  */
 function PaintingDetails({
   open,
@@ -34,6 +36,14 @@ function PaintingDetails({
   addToFavorites,
   isFavorite,
 }: PaintingDetailsProps) {
+  // Tracks whether the painting image has finished loading
+  const [isLoaded, setIsLoaded] = useState(false)
+
+  // Reset load state when switching paintings or image URLs
+  useEffect(() => {
+    setIsLoaded(false)
+  }, [painting?.paintingId, imageUrl])
+
   // Dont display dialog when no painting is selected
   if (!painting) {
     return null
@@ -43,7 +53,7 @@ function PaintingDetails({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[90vh] flex-col sm:max-w-4xl">
+      <DialogContent className="flex max-h-[90vh] flex-col sm:max-w-5xl">
         {/* Painting title, artist name, and year */}
         <DialogHeader>
           <DialogTitle>{painting.title}</DialogTitle>
@@ -54,13 +64,20 @@ function PaintingDetails({
         </DialogHeader>
 
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 overflow-y-auto py-2 md:grid-cols-12">
-          {/* painting image */}
-          <div className="flex items-center justify-center rounded-md border bg-muted p-3 md:col-span-5">
-            <div className="flex aspect-3/4 w-full items-center justify-center rounded border bg-background text-xs text-muted-foreground">
+          {/* Painting image with loading skeleton */}
+          <div className="flex min-h-65 items-center justify-center rounded-md border bg-muted p-3 md:col-span-5">
+            <div className="relative flex max-h-[65vh] w-full items-center justify-center overflow-hidden">
+              {!isLoaded && (
+                <Skeleton className="h-64 w-full bg-muted-foreground/15" />
+              )}
               <img
                 src={imageUrl ?? ""}
                 alt={painting.title}
-                className="h-full w-full object-cover"
+                onLoad={() => setIsLoaded(true)}
+                onError={() => setIsLoaded(true)}
+                className={`max-h-[60vh] max-w-full object-contain transition-opacity duration-200 ${
+                  isLoaded ? "opacity-100" : "opacity-0"
+                }`}
               />
             </div>
           </div>
@@ -71,7 +88,9 @@ function PaintingDetails({
               <div>
                 <dt className="text-xs text-muted-foreground">Gallery</dt>
                 <dd className="font-medium">
-                  {painting.galleries?.galleryName}
+                  {painting.galleries?.galleryName} ·{" "}
+                  {painting.galleries?.galleryCity},{" "}
+                  {painting.galleries?.galleryCountry}
                 </dd>
               </div>
 
@@ -124,6 +143,7 @@ function PaintingDetails({
                   (color: DominantColor, index: number) => (
                     <div
                       key={index}
+                      title={color.name}
                       className="flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs"
                     >
                       <span

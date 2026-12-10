@@ -24,8 +24,10 @@ interface PaintingsFiltersProps {
 }
 
 /**
- * Filter controls for searching paintings by title, artist,
- * genre, gallery, and year range. Chose to do full filtering
+ * Filter controls for searching paintings by title, artist, genre, gallery,
+ * and year. Chose to do full filtering instead of mutually exclusive
+ * so left full artist, gallery and genre selection instead of sensible sorted
+ * content as per the specs
  */
 function PaintingsFilters({
   filters,

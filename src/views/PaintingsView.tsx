@@ -23,14 +23,14 @@ interface PaintingsViewProps {
   changeModal: (modal: ActiveModal, painting?: Painting) => void
   getPaintingImageUrl: (
     imageFileName: string | number,
-    transformation: string,
-    isThumbnail: boolean
+    size: string,
+    square: boolean
   ) => string
 }
 
 /**
- * Displays the searchable and filterable paintings view along with
- * filter controls and the filtered painting list.
+ * Displays the searchable and filterable paintings view with
+ * filter controls and a filtered painting list
  */
 function PaintingsView({
   paintingData,
@@ -52,7 +52,7 @@ function PaintingsView({
     yearTo: "",
   }
 
-  // Active painting filter state.
+  // Active filter state
   const [filters, setFilters] = useState<PaintingFilter>(staringFilters)
 
   // Resets all active filters back to default
@@ -61,7 +61,7 @@ function PaintingsView({
     resetScroll()
   }
 
-  // Updates a single filter field based on the input type and new value
+  // Updates a filter field
   const updateFilter = (value: string, type: string) => {
     let newFilters = { ...filters }
 
@@ -83,9 +83,9 @@ function PaintingsView({
     resetScroll()
   }
 
-  // Filters paintings by title prefix, artist, gallery, and year range.
+  // Filters paintings by title, artist, gallery, genre and year range
   const filteredPaintings = paintingData.filter((painting) => {
-    // Match case-insensitive title prefix
+    // Match title prefix
     if (filters.title !== "") {
       const searchTitle = filters.title.toLowerCase()
       const paintingTitle = painting.title.toLowerCase()
@@ -102,7 +102,7 @@ function PaintingsView({
       }
     }
 
-    // Match selected gallery.
+    // Match selected gallery
     if (filters.galleryId !== "all") {
       const galleryId = painting.galleries?.galleryId
       if (galleryId !== filters.galleryId) {
@@ -138,6 +138,7 @@ function PaintingsView({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-4">
+      {/*Top filter panel*/}
       <PaintingsFilters
         galleryData={galleryData}
         artistData={artistData}
@@ -149,6 +150,7 @@ function PaintingsView({
 
       <div className="flex min-h-0 flex-1 flex-col rounded-md border bg-card p-4 text-card-foreground">
         <div className="min-h-0 overflow-y-auto">
+          {/* Scrollable list of paintings based on active filters */}
           <PaintingList
             paintingData={filteredPaintings}
             changeModal={changeModal}

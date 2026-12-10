@@ -28,8 +28,8 @@ interface FavoritesProps {
   changeModal?: (modal: ActiveModal, item: Painting, imageUrl?: string) => void
   getPaintingImageUrl: (
     imageFileName: string | number,
-    transformation: string,
-    isThumbnail: boolean
+    size: string,
+    square: boolean
   ) => string
   onArtistClick: (artistId: string) => void
   onGalleryClick: (galleryId: string) => void
@@ -37,7 +37,7 @@ interface FavoritesProps {
 
 /**
  * Displays a modal dialog listing saved galleries, artists, and paintings,
- * allows navigation to selected items, individual removal, or clearing all.
+ * allows navigation to selected items, individual removal, or clearing all
  */
 function Favorites({
   open,
@@ -50,7 +50,7 @@ function Favorites({
   onArtistClick,
   onGalleryClick,
 }: FavoritesProps) {
-  // Router navigation for jumping to gallery or artist views
+  // Router navigation for going to gallery or artist views
   const navigate = useNavigate()
 
   return (
@@ -184,7 +184,7 @@ function Favorites({
                           painting,
                           getPaintingImageUrl(
                             painting.imageFileName,
-                            "h_320",
+                            "h_900",
                             false
                           )
                         )

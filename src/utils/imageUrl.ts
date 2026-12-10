@@ -1,5 +1,5 @@
 /**
- * Builds a Cloudinary image URL for a painting file name, size preset, and crop mode.
+ * Builds a Cloudinary image URL for a painting file name, size preset, and shape
  */
 function getPaintingImageUrl(
   imageFileName: number | string,

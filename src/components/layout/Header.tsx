@@ -7,7 +7,7 @@ import type { ActiveModal } from "@/types"
 
 /**
  * Navigation bar for switching between the three main dashboard views,
- * opening modals
+ * and opening modals
  */
 interface HeaderProps {
   changeModal: (modal: ActiveModal) => void
@@ -37,7 +37,7 @@ function Header({ changeModal, favoritesExist }: HeaderProps) {
           <span>Art Dashboard</span>
         </Button>
 
-        {/* Primary view navigation links */}
+        {/* Main navigation links */}
         <nav className="flex items-center gap-2">
           <Button
             variant={onArtists ? "secondary" : "outline"}

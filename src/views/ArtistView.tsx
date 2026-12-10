@@ -19,14 +19,14 @@ interface ArtistViewProps {
   isFavorite: (item: Artist) => boolean
   getPaintingImageUrl: (
     imageFileName: string | number,
-    transformation: string,
-    isThumbnail: boolean
+    size: string,
+    square: boolean
   ) => string
 }
 
 /**
- * Displays the artist browser view with an artist list sidebar,
- * selected artist details, and paintings by that artist.
+ * Displays the artist browser view with an artist list sidebar
+ * selected artist details, and paintings by that artist
  */
 function ArtistView({
   artistData,
@@ -53,7 +53,6 @@ function ArtistView({
         </CardContent>
       </Card>
 
-      {/* Main detail column for the active artist and their paintings */}
       <div className="flex h-full min-h-0 min-w-0 flex-col gap-6 lg:col-span-9">
         {/* Selected artist details */}
         <Card className="flex min-w-0 shrink-0 flex-col overflow-hidden">

@@ -5,7 +5,7 @@ import { ExternalLink } from "lucide-react"
 
 /**
  * Displays a footer with quick view links,
- * the Art API repository link, and developer/course attribution.
+ * the Art API repo link, and developer/course info
  */
 function Footer() {
   return (

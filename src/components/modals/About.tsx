@@ -37,11 +37,10 @@ function About({ open, onOpenChange }: AboutProps) {
         <div className="space-y-3 overflow-y-auto py-2 text-sm text-muted-foreground">
           <p>
             Browse galleries, artists, and paintings from around the world,
-            filter and sort works, inspect artwork details, and save favorites
-            locally in your browser.
+            filter and sort works, inspect artwork details, and save favorites.
           </p>
 
-          {/* Local storage, custom API, and AI disclosure notes */}
+          {/* Local storage, API, and AI disclosure notes */}
           <div className="space-y-1.5 rounded-md border bg-muted/40 p-3 text-xs">
             <div>
               <span className="font-medium text-foreground">Favorites: </span>

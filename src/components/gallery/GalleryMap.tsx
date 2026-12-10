@@ -38,12 +38,12 @@ interface GalleryMapProps {
 
 /**
  * Renders a Leaflet map centered on a gallery location with
- * OpenStreetMap, recentering, and a labeled marker
+ * OpenStreetMap, recentering, and a marker
  */
 function GalleryMap({ lat, lng, label }: GalleryMapProps) {
   return (
     <MapContainer center={[lat, lng]} zoom={14} className="z-0 h-full w-full">
-      {/* OpenStreetMap tile layer */}
+      {/* OpenStreetMap layer */}
       <TileLayer
         attribution="&copy; OpenStreetMap contributors"
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -52,7 +52,7 @@ function GalleryMap({ lat, lng, label }: GalleryMapProps) {
       {/* Keep map centered on selected coordinates */}
       <RecenterMap lat={lat} lng={lng} />
 
-      {/* Location pin and popup label for the gallery */}
+      {/* Location marker and popup label for the gallery */}
       <CircleMarker center={[lat, lng]} radius={8}>
         <Popup>{label}</Popup>
       </CircleMarker>

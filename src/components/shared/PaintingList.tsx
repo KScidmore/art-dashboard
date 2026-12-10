@@ -21,14 +21,14 @@ interface PaintingListProps {
   changeModal: (modal: ActiveModal, painting?: Painting) => void
   getPaintingImageUrl: (
     imageFileName: string | number,
-    transformation: string,
-    isThumbnail: boolean
+    size: string,
+    square: boolean
   ) => string
 }
 
 /**
  * Displays a sortable grid of painting cards along with a result counter
- * and sort field/direction controls.
+ * and sort field/direction controls
  */
 function PaintingList({
   paintingData,
@@ -117,6 +117,7 @@ function PaintingList({
             value={sortField}
             onValueChange={(value) => sortFieldChange(value as SortField)}
           >
+            {/*Select for sort parameter */}
             <SelectTrigger id="sort-paintings" className="h-8 w-36 text-xs">
               <SelectValue />
             </SelectTrigger>
@@ -143,11 +144,7 @@ function PaintingList({
             <PaintingCard
               key={painting.paintingId}
               painting={painting}
-              imageUrl={getPaintingImageUrl?.(
-                painting.imageFileName,
-                "h_320",
-                true
-              )}
+              getPaintingImageUrl={getPaintingImageUrl}
               changeModal={changeModal}
             />
           ))

@@ -9,7 +9,7 @@ interface GalleryListProps {
 }
 
 /**
- * A scrollable list of galleries with city and country details,
+ * A scrollable list of galleries with city and country details
  */
 function GalleryList({
   galleryData,

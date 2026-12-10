@@ -1,9 +1,9 @@
 /**
- * Shared TypeScript types and interfaces for art collection objects,
- * UI modals, filters, sorting options, and saved favorites.
+ * TypeScript interfaces for art collection objects,
+ * modals, filters, sorting options, and saved favorites
  */
 
-// Active modal identifier state
+// Active modal identifier
 export type ActiveModal = "painting" | "favorites" | "about" | null
 
 // Gallery structure returned by the API
@@ -48,6 +48,7 @@ export interface JsonAnnotations {
   dominantColors?: DominantColor[]
 }
 
+// Genre structure returned by the API
 export interface Genre {
   genreID: number | string
   genreName: string
@@ -89,7 +90,7 @@ export interface Painting {
   genreName?: string | null
 }
 
-// Collection of user-saved favorites
+// Collection of saved favorites
 export interface FavoritesList {
   galleries: Gallery[]
   artists: Artist[]

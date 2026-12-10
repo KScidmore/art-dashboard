@@ -31,7 +31,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ""
 
 /**
  * Main app component. Manages art collection data, active modals,
- * selected gallery/artist views, favorites state, and routing.
+ * selected gallery/artist views, favorites state, and routing
  */
 export function App() {
   // Collection states and status states
@@ -40,10 +40,11 @@ export function App() {
   const [paintings, setPaintings] = useState<Painting[]>([])
   const [genres, setGenres] = useState<Genre[]>([])
 
-  const [loading, setLoading] = useState(true)
+  //Loading and error states for fetching
+  const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
 
-  // IIF to Fetch galleries, artists, and paintings
+  // IIF to Fetch galleries, artists, genres and paintings
   useEffect(() => {
     ;(async function loadData() {
       setLoading(true)
@@ -87,6 +88,7 @@ export function App() {
     })()
   }, [])
 
+  //Div reference to reset scroll bars
   const listRef = useRef<HTMLDivElement | null>(null)
 
   //Helper to reset scrollbar in PaintingsList on sort or filter change
@@ -104,7 +106,7 @@ export function App() {
   )
   const [selectedImageUrl, setSelectedImageUrl] = useState<string | null>(null)
 
-  // Opens a modal, sets the active painting and finds the image URL if the modal is for painting details.
+  // Opens a modal, sets the active painting and finds the image URL if the modal is for painting details
   function changeModal(
     modal: ActiveModal,
     painting: Painting | null = null,
@@ -115,22 +117,23 @@ export function App() {
     setSelectedImageUrl(imageUrl)
   }
 
-  //Closes the open modal when a dialog reports an open-state change to false.
+  //Closes the open modal when a dialogs state changes to false
   function onOpenChange(open: boolean) {
     if (!open) {
       setOpenModal(null)
     }
   }
 
-  // Gallery view state and filtered paintings
+  // Gallery view state
   const [currentGalleryId, setCurrentGalleryId] = useState<string>("")
 
-  //Updates the current gallery ID when a gallery is selected.
+  //Updates the current gallery ID when a gallery is selected
   function onGalleryClick(galleryId: string) {
     setCurrentGalleryId(galleryId)
     resetScroll()
   }
 
+  //Find current gallery data and filter paintings to be passed down
   const currentGalleryData =
     galleries.find((e) => e.galleryId == currentGalleryId) ?? galleries[0]
 
@@ -138,15 +141,16 @@ export function App() {
     ? paintings.filter((e) => e.galleryID == currentGalleryData.galleryId)
     : []
 
-  // Artist view state and filtered paintings
+  // Artist view state
   const [currentArtistId, setCurrentArtistId] = useState<string>("")
 
-  //Updates the current artist ID when an artist is selected.
+  //Updates the current artist ID when an artist is selected
   function onArtistClick(artistId: string) {
     setCurrentArtistId(artistId)
     resetScroll()
   }
 
+  //Find current artist data and filter paintings to be passed down
   const currentArtistData =
     artists.find((e) => e.artistId == currentArtistId) ?? artists[0]
 
@@ -160,7 +164,6 @@ export function App() {
   // Adds an item to favorites.
   function addToFavorites(item: Gallery | Artist | Painting) {
     const updatedFavorites: FavoritesList = {
-      ...favorites,
       galleries: [...favorites.galleries],
       artists: [...favorites.artists],
       paintings: [...favorites.paintings],
@@ -192,10 +195,9 @@ export function App() {
     setFavorites(updatedFavorites)
   }
 
-  //Removes a specific item from favorites.
+  //Removes an item from favorites
   function removeFromFavorites(item: Gallery | Artist | Painting) {
     const updatedFavorites: FavoritesList = {
-      ...favorites,
       galleries: [...favorites.galleries],
       artists: [...favorites.artists],
       paintings: [...favorites.paintings],
@@ -221,13 +223,13 @@ export function App() {
     setFavorites(updatedFavorites)
   }
 
-  //Clears all saved items from favorites.
+  //Clears all items from favorites
   function clearFavorites() {
     setFavorites({ galleries: [], artists: [], paintings: [] })
     toast.success("Favorites cleared successfully!")
   }
 
-  // Returns true if the gallery, artist, or painting is in favorites.
+  // Returns true if the gallery, artist, or painting is in favorites
   function isFavorite(item: Gallery | Artist | Painting): boolean {
     if ("paintingId" in item) {
       return favorites.paintings.some((p) => p.paintingId === item.paintingId)
@@ -288,7 +290,6 @@ export function App() {
               <div
                 className="h-10 w-10 animate-spin rounded-full border-4 border-primary/25 border-t-primary"
                 role="status"
-                aria-label="Loading gallery collection"
               />
               <p className="text-sm font-medium">Loading collection...</p>
             </div>

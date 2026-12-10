@@ -3,38 +3,49 @@
 import { useState } from "react"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { Painting, ActiveModal } from "@/types"
+import getPaintingImageUrl from "@/utils/imageUrl"
 
 interface PaintingCardProps {
   painting: Painting
-  imageUrl: string
   changeModal: (
     modal: ActiveModal,
     painting: Painting,
     imageUrl: string
   ) => void
+  getPaintingImageUrl: (
+    imageFileName: string | number,
+    size: string,
+    square: boolean
+  ) => string
 }
 
 /**
- * Displays a clickable painting card with image loading, a skeleton
- * placeholder, and title and artist.
+ * Displays a clickable painting card with a skeleton
+ * placeholder for image loading, title, artist and year
  */
-function PaintingCard({ painting, imageUrl, changeModal }: PaintingCardProps) {
+function PaintingCard({ painting, changeModal }: PaintingCardProps) {
   // Tracks whether the painting image has finished loading
   const [isLoaded, setIsLoaded] = useState(false)
 
   return (
     <button
       type="button"
-      onClick={() => changeModal("painting", painting, imageUrl)}
+      onClick={() =>
+        changeModal(
+          "painting",
+          painting,
+          getPaintingImageUrl(painting.imageFileName, "h_900", false)
+        )
+      }
       className="flex min-w-0 flex-col overflow-hidden rounded-md border text-left transition-colors hover:bg-muted"
     >
-      {/* Artwork thumbnail container with loading placeholder */}
+      {/* Image with loading placeholder */}
       <div className="relative aspect-4/3 w-full overflow-hidden bg-muted">
         {!isLoaded && (
           <Skeleton className="absolute inset-0 h-full w-full rounded-none bg-muted-foreground/15" />
         )}
         <img
-          src={imageUrl}
+          src={getPaintingImageUrl(painting.imageFileName, "h_500", true)}
           alt={painting.title}
           loading="lazy"
           onLoad={() => setIsLoaded(true)}

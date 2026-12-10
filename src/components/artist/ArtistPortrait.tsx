@@ -5,8 +5,8 @@ import { useState } from "react"
 import { Skeleton } from "../ui/skeleton"
 
 //Helper for building a URL to retrieve the artist's image
-function getArtistImageUrl(artistId: number | string, size = "w_255"): string {
-  return `https://res.cloudinary.com/funwebdev/image/upload/${size}/art/artists/${artistId}.jpg`
+function getArtistImageUrl(artistId: number | string): string {
+  return `https://res.cloudinary.com/funwebdev/image/upload/w_255/art/artists/${artistId}.jpg`
 }
 
 interface ArtistPortraitProps {
@@ -21,7 +21,7 @@ function ArtistPortrait({ artist }: ArtistPortraitProps) {
   const [isLoaded, setIsLoaded] = useState(false)
 
   // Get portrait URL
-  const imageUrl = getArtistImageUrl(artist.artistId, "w_255")
+  const imageUrl = getArtistImageUrl(artist.artistId)
 
   return (
     <div className="relative aspect-4/3 w-full overflow-hidden rounded-md border bg-muted">

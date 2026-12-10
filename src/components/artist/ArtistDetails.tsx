@@ -27,9 +27,9 @@ function ArtistDetails({
 
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-12">
-      {/* Artist metadata, bio, reference link, and favorite action */}
+      {/* Artist data, bio, reference link, and favorite action */}
       <div className="flex min-w-0 flex-col md:col-span-8">
-        {/* Section header */}
+        {/* Header */}
         <div className="shrink-0 border-b pb-1.5">
           <h2 className="text-sm font-semibold">Artist Details</h2>
         </div>
@@ -45,7 +45,7 @@ function ArtistDetails({
             </p>
           </div>
 
-          {/* Gender and lifespan summary */}
+          {/* Gender and lifespan */}
           <dl className="grid grid-cols-2 gap-2 border-t pt-2.5 text-xs sm:gap-3 sm:text-sm">
             <div className="min-w-0">
               <dt className="text-xs text-muted-foreground">Gender</dt>
@@ -58,12 +58,12 @@ function ArtistDetails({
             </div>
           </dl>
 
-          {/* Artist biography text */}
+          {/* Artist biography */}
           <div className="max-h-24 overflow-y-auto border-t pt-2 pr-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
             <p>{artist.details}</p>
           </div>
 
-          {/* External reference link */}
+          {/* Reference link */}
           <div className="pt-0.5">
             <a
               href={artist.artistLink}

@@ -19,13 +19,13 @@ interface GalleryViewProps {
   isFavorite: (item: Gallery) => boolean
   getPaintingImageUrl: (
     imageFileName: string | number,
-    transformation: string,
-    isThumbnail: boolean
+    size: string,
+    square: boolean
   ) => string
 }
 
 /**
- * Displays the gallery browser view with a gallery list sidebar,
+ * Displays the gallery view with a gallery list sidebar,
  * selected gallery details, and paintings in that gallery.
  */
 function GalleryView({
@@ -53,9 +53,8 @@ function GalleryView({
         </CardContent>
       </Card>
 
-      {/* Main detail column for the active gallery and its paintings */}
       <div className="flex h-full min-h-0 flex-col gap-6 lg:col-span-9">
-        {/* Selected gallery overview */}
+        {/* Selected gallery details */}
         <Card className="flex shrink-0 flex-col overflow-hidden">
           <CardContent className="p-4">
             <GalleryDetails

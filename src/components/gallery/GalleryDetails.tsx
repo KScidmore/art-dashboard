@@ -25,9 +25,8 @@ function GalleryDetails({
 
   return (
     <div className="grid h-full min-h-0 grid-cols-1 gap-4 md:grid-cols-12">
-      {/* Left column: gallery metadata and favorite control */}
       <div className="flex min-h-0 flex-col overflow-y-auto md:col-span-7">
-        {/* Section header */}
+        {/* Header */}
         <div className="shrink-0 border-b pb-2">
           <h2 className="text-sm font-semibold">Gallery Details</h2>
         </div>
